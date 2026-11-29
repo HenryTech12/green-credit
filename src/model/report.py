@@ -150,8 +150,11 @@ Seasonality has a near-zero weight, so **seasonal businesses (e.g. agri-processi
 
 Figures: `docs/figures/10_model_roc_calibration.png`, `11_model_confusion_matrix.png`. Predicted and observed default rates agree within the 95% intervals across the deciles (calibration panel).
 
-**The cut-off** is the break-even default probability: PD* = m / (m + LGD), with m = lending rate − costs = {T.LENDING_RATE:.2%} − {T.COST_RATE:.0%}
-(lending rate: WDI FR.INR.LEND, Nigeria 2025; costs: ASSUMPTION) and LGD = {T.LGD:.0%} (ASSUMPTION; the financed asset can be recovered).
+**The cut-off** is the partner lender's break-even default probability (decision D6): PD* = m / (m + LGD), with
+m = lending rate − cost of funds − operating cost = {T.LENDING_RATE:.0%} − {T.COST_OF_FUNDS:.2%} − {T.OPEX_RATE:.0%} = {T.MARGIN:.2%}.
+The lending rate is a risk-based price chosen in D6 (Nigeria's bank average is 18.45%, WDI FR.INR.LEND 2025). Cost of funds is Nigeria's deposit rate (WDI FR.INR.DPST, 2025).
+Operating cost is an ASSUMPTION. LGD = {T.LGD:.0%} is an ASSUMPTION: the financed equipment is recovered on default (rent-to-own).
+*Earlier version:* the cut-off was 17.3%, from a combined 8% cost assumption that turned out to be below Nigeria's deposit rate alone. It was corrected once the deposit rate was sourced.
 A model this weak (AUC {m['auc_logistic']:.2f}) catches only a minority of defaults at this cut-off, so the human review step and the asset-as-collateral structure carry real weight.
 
 ## Confidence and manual review

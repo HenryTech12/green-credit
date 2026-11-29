@@ -8,8 +8,16 @@
   "source": "World Bank WDI PA.NUS.FCRF"
  },
  "interest_rate": {
-  "value": 0.1845,
-  "source": "World Bank WDI FR.INR.LEND, Nigeria 2025"
+  "value": 0.22,
+  "source": "risk-based rate, decision D6 (Nigeria bank average 18.45%, WDI 2025)"
+ },
+ "cost_of_funds": {
+  "value": 0.1127,
+  "source": "World Bank WDI FR.INR.DPST, Nigeria 2025"
+ },
+ "opex_rate": {
+  "value": 0.03,
+  "source": "ASSUMPTION"
  },
  "down_payment_share": {
   "value": 0.15,
@@ -19,11 +27,15 @@
   "value": 36,
   "source": "Rent-to-own term (IRENA 2016, Box 6, p.23)"
  },
+ "long_term_months": {
+  "value": 60,
+  "source": "Decision D6: 5-year payback of 4 kWp pumps (IRENA 2016, p.13); the 60-month term is an assumption"
+ },
  "lgd": {
-  "value": 0.5,
+  "value": 0.3,
   "source": "ASSUMPTION"
  },
- "threshold_pd": 0.1728701406120761,
+ "threshold_pd": 0.2048767558971641,
  "asset_as_collateral": true,
  "operating_model": {
   "note": "Illustrative. No real institution is named (docs/decisions.md D5).",

@@ -53,10 +53,14 @@ DISPLAY = {  # how to show the raw value next to a reason
     "seasonality": ("Seasonality (log peak/trough)", "num2"),
 }
 
-# ---- lender economics for the break-even threshold ---------------------------
-LENDING_RATE = 0.1845   # WDI FR.INR.LEND, Nigeria 2025 (data/processed/worldbank_africa_long.csv)
-COST_RATE = 0.08        # ASSUMPTION: cost of funds + operating cost, share of principal per year
-LGD = 0.50              # ASSUMPTION: loss given default; the financed asset can be repossessed
+# ---- lender economics for the break-even threshold (decision D6, docs/decisions.md) ----
+# Partner lender (D5) lends at a risk-based rate, funded at market cost; the financed
+# equipment is repossessed on default (rent-to-own), which lowers the loss given default.
+LENDING_RATE = 0.22          # DECISION D6: risk-based rate (Nigeria bank average 18.45%, WDI FR.INR.LEND 2025)
+COST_OF_FUNDS = 0.1127       # WDI FR.INR.DPST, Nigeria deposit rate 2025
+OPEX_RATE = 0.03             # ASSUMPTION: operating cost, share of principal per year
+COST_RATE = COST_OF_FUNDS + OPEX_RATE
+LGD = 0.30                   # ASSUMPTION (D6): asset-backed; equipment recovered and resold on default
 # Expected margin per loan = (1-PD)*m - PD*LGD, with m = LENDING_RATE - COST_RATE  ->  break-even PD
 MARGIN = LENDING_RATE - COST_RATE
 THRESHOLD = MARGIN / (MARGIN + LGD)
@@ -212,10 +216,12 @@ def export(r):
                       "coefs": [[round(float(v), 5) for v in row] for row in boots]},
         "decision": {
             "threshold_pd": THRESHOLD,
-            "threshold_basis": {"lending_rate": LENDING_RATE, "lending_rate_source": "World Bank WDI FR.INR.LEND, Nigeria 2025",
-                                "cost_rate": COST_RATE, "cost_rate_source": "ASSUMPTION",
-                                "lgd": LGD, "lgd_source": "ASSUMPTION",
-                                "formula": "break-even PD = m / (m + LGD), m = lending_rate - cost_rate"},
+            "threshold_basis": {"lending_rate": LENDING_RATE, "lending_rate_source": "DECISION D6: risk-based rate (Nigeria bank average 18.45%, WDI FR.INR.LEND 2025)",
+                                "cost_of_funds": COST_OF_FUNDS, "cost_of_funds_source": "World Bank WDI FR.INR.DPST, Nigeria deposit rate 2025",
+                                "opex_rate": OPEX_RATE, "opex_source": "ASSUMPTION",
+                                "cost_rate": COST_RATE,
+                                "lgd": LGD, "lgd_source": "ASSUMPTION (D6): asset-backed, equipment recovered on default",
+                                "formula": "break-even PD = m / (m + LGD), m = lending_rate - cost_of_funds - opex_rate"},
             "interval": "bootstrap 5th-95th percentile of PD",
             "low_confidence_rules": [
                 {"rule": "pd_interval_straddles_threshold", "text": "Score is close to the cut-off: the 90% range crosses it"},

@@ -75,7 +75,7 @@ export function renderOwner(root, ctx) {
       el("p", { class: "small muted", style: "margin:0" }, "The equipment itself secures the loan (rent-to-own), so no land or house is needed as collateral.")) : null,
     el("p", { class: "small muted" },
       `Terms: interest ${fmtPct(ctx.cfg.interest_rate.value, 2)} (${ctx.cfg.interest_rate.source}); down payment ${fmtPct(ctx.cfg.down_payment_share.value, 0)} (${ctx.cfg.down_payment_share.source}); `
-      + `${ctx.cfg.term_months.value} months (${ctx.cfg.term_months.source}); NGN ${fmtNum(ctx.cfg.fx_ngn_per_usd.value, 2)} per USD (${ctx.cfg.fx_ngn_per_usd.source} ${ctx.cfg.fx_ngn_per_usd.year}).`),
+      + `${L ? L.months : ctx.cfg.term_months.value} months (${L ? L.termSource : ctx.cfg.term_months.source}); NGN ${fmtNum(ctx.cfg.fx_ngn_per_usd.value, 2)} per USD (${ctx.cfg.fx_ngn_per_usd.source} ${ctx.cfg.fx_ngn_per_usd.year}).`),
     el("details", {}, el("summary", {}, "Who is involved in your loan"),
       el("ul", { class: "sources" },
         ["lender", "platform", "mobile_money", "supplier", "funders"].map((k) => el("li", {}, ctx.cfg.operating_model[k]))),

@@ -38,14 +38,17 @@ Seasonality has a near-zero weight, so **seasonal businesses (e.g. agri-processi
 | AUC, logistic regression | **0.661** |
 | AUC, gradient-boosted benchmark | 0.633 |
 | Brier score | 0.0899 |
-| Break-even cut-off (PD) | 17.3% |
-| Confusion matrix at cut-off | TN 1459, FP 155, FN 146, TP 40 |
-| Decision mix after review routing | approve 78.6%, manual review 17.2%, decline 4.3% |
+| Break-even cut-off (PD) | 20.5% |
+| Confusion matrix at cut-off | TN 1531, FP 83, FN 156, TP 30 |
+| Decision mix after review routing | approve 84.9%, manual review 12.8%, decline 2.3% |
 
 Figures: `docs/figures/10_model_roc_calibration.png`, `11_model_confusion_matrix.png`. Predicted and observed default rates agree within the 95% intervals across the deciles (calibration panel).
 
-**The cut-off** is the break-even default probability: PD* = m / (m + LGD), with m = lending rate − costs = 18.45% − 8%
-(lending rate: WDI FR.INR.LEND, Nigeria 2025; costs: ASSUMPTION) and LGD = 50% (ASSUMPTION; the financed asset can be recovered).
+**The cut-off** is the partner lender's break-even default probability (decision D6): PD* = m / (m + LGD), with
+m = lending rate − cost of funds − operating cost = 22% − 11.27% − 3% = 7.73%.
+The lending rate is a risk-based price chosen in D6 (Nigeria's bank average is 18.45%, WDI FR.INR.LEND 2025). Cost of funds is Nigeria's deposit rate (WDI FR.INR.DPST, 2025).
+Operating cost is an ASSUMPTION. LGD = 30% is an ASSUMPTION: the financed equipment is recovered on default (rent-to-own).
+*Earlier version:* the cut-off was 17.3%, from a combined 8% cost assumption that turned out to be below Nigeria's deposit rate alone. It was corrected once the deposit rate was sourced.
 A model this weak (AUC 0.66) catches only a minority of defaults at this cut-off, so the human review step and the asset-as-collateral structure carry real weight.
 
 ## Confidence and manual review
@@ -57,13 +60,13 @@ Owner gender and location are **not** model inputs. In the simulation they chang
 
 | Attribute | Group | n | Actual default | Mean predicted PD | Approval rate | Approval, repaid borrowers | AUC | Manual review |
 |---|---|---|---|---|---|---|---|---|
-| gender | female | 897 | 9.6% | 10.7% | 88.3% | 90.3% | 0.71 | 16.6% |
-| gender | male | 903 | 11.1% | 10.2% | 90.0% | 90.5% | 0.62 | 17.7% |
-| location | rural | 911 | 10.1% | 11.1% | 87.4% | 88.6% | 0.67 | 19.4% |
-| location | urban | 889 | 10.6% | 9.8% | 91.0% | 92.2% | 0.65 | 14.8% |
+| gender | female | 897 | 9.6% | 10.7% | 93.3% | 95.1% | 0.71 | 12.6% |
+| gender | male | 903 | 11.1% | 10.2% | 94.1% | 94.6% | 0.62 | 13.1% |
+| location | rural | 911 | 10.1% | 11.1% | 92.2% | 93.0% | 0.67 | 13.9% |
+| location | urban | 889 | 10.6% | 9.8% | 95.3% | 96.7% | 0.65 | 11.7% |
 
-* Approval-rate ratio: female/male **0.98**, rural/urban **0.96** (four-fifths rule: ≥ 0.80, passed).
-* Equal-opportunity gap (approval of borrowers who repaid): female − male -0.3 pp, rural − urban **-3.6 pp**.
+* Approval-rate ratio: female/male **0.99**, rural/urban **0.97** (four-fifths rule: ≥ 0.80, passed).
+* Equal-opportunity gap (approval of borrowers who repaid): female − male +0.4 pp, rural − urban **-3.7 pp**.
 * **Finding:** rural applicants get higher predicted PDs (+1.4 pp) despite a similar actual default rate (-0.5 pp), because the model rewards turnover and rural SMEs are smaller. The gap is small but systematic.
 * **Mitigations in the prototype:** human review of every decision, reason codes for overrides, and this check re-run on every retrain. Options before real use: turnover relative to sector and location peers, or a group-aware review of borderline cases. Both need real outcome data to validate.
 

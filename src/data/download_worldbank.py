@@ -47,6 +47,8 @@ INDICATORS = {
         "FB.AST.NPER.ZS": "Bank nonperforming loans to total gross loans (%)",
         "FR.INR.LEND": "Lending interest rate (%)",
         "PA.NUS.FCRF": "Official exchange rate (LCU per US$, period average)",
+        "FR.INR.DPST": "Deposit interest rate (%)",
+        "FR.INR.LNDP": "Interest rate spread (lending rate minus deposit rate, %)",
     },
 }
 SOURCE_DIR = {28: "worldbank_findex", 13: "worldbank_enterprise_surveys", 2: "worldbank_wdi"}

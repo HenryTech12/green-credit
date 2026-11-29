@@ -72,7 +72,8 @@
      "coldroom_income_uplift"
     ],
     "note": "ColdHubs: 5,240 users across 54 hubs; users' income +50% (company-reported)."
-   }
+   },
+   "long_term": true
   },
   {
    "id": "milk_chiller",
@@ -286,7 +287,8 @@
      "spis_capex_system"
     ],
     "note": "IDCOL: groups of 20-25 farmers buy water from one pump (IRENA 2016, Box 5)."
-   }
+   },
+   "long_term": true
   },
   {
    "id": "solar_dryer",

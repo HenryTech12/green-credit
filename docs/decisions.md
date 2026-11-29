@@ -55,3 +55,21 @@ Scored in `src/analysis/focus_countries.py` (`data/processed/focus_country_score
 **Why:** the brief asks how *fintech providers* can expand access to finance, and partnering with a licensed lender is the usual route. It also mirrors our sources: IDCOL in Bangladesh lends through partner organisations and blends credit with grants (IRENA 2016, Box 5 and p.20), and SunFarmer's rent-to-own model uses cooperatives to collect payments (IRENA 2016, Box 6).
 
 **Open item, to verify before the pitch:** which licence types may lend in Nigeria under current Central Bank of Nigeria rules (e.g. whether payment service banks may lend). This was not checked in this project.
+
+## D6. Financing structure and loan terms (2026-11-29)
+
+**Decision:** asset-backed loans at a **22% risk-based rate**, funded at market cost. A concessional green credit line is shown only as an upside scenario. **60-month terms** for solar cold rooms and 4 kWp shared pumps; **36 months** for the other assets.
+
+**Evidence that prompted it:** sourcing the lender's cost of funds (Nigeria deposit rate **11.27%**, WDI FR.INR.DPST 2025) showed that the earlier 8% combined-cost assumption was too low. With an 18.45% rate (bank average, WDI 2025), 3% operating cost (assumption) and 50% loss on default, the lender breaks even on only **38%** of applicants:
+
+| Structure | Profitable share of applicants (test set) |
+|---|---|
+| 18.45%, LGD 50% | 38% |
+| 18.45%, LGD 30% (equipment recovered) | 72% |
+| 22%, LGD 50% | 77% |
+| **22%, LGD 30% (chosen)** | **94%** |
+
+**Consequences:**
+* The model cut-off becomes the break-even PD (22% − 11.27% − 3%) / (that + 30%) = **20.5%** (was 17.3%). Recommendations on the test set: approve 85%, manual review 13%, decline 2%.
+* Loss given default of 30% and operating cost of 3% are **assumptions**. The 60-month term is an assumption, supported by the 5-year payback IRENA reports for 4 kWp pumps (IDCOL).
+* The SME credit gap is mostly a pricing and collateral problem: at average bank terms most applicants are unprofitable to serve. Asset-backed lending and risk-based pricing close most of it.

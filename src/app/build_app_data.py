@@ -145,6 +145,8 @@ def build_assets(num):
         "people_benefiting": not_quantified("people", "Not quantified."),
         "measured_asset": True,
     }
+    for a in (cold, pump_l):           # decision D6: large assets get the long term
+        a["long_term"] = True
     return [cold, milk, pump_s, pump_l, dryer]
 
 
@@ -154,9 +156,13 @@ def build_config(num, model):
     return {
         "label": LABEL, "country": "Nigeria", "currency": "NGN",
         "fx_ngn_per_usd": {"value": float(fx.value), "year": int(fx.year), "source": "World Bank WDI PA.NUS.FCRF"},
-        "interest_rate": {"value": model["decision"]["threshold_basis"]["lending_rate"], "source": "World Bank WDI FR.INR.LEND, Nigeria 2025"},
+        "interest_rate": {"value": model["decision"]["threshold_basis"]["lending_rate"],
+                          "source": "risk-based rate, decision D6 (Nigeria bank average 18.45%, WDI 2025)"},
+        "cost_of_funds": {"value": model["decision"]["threshold_basis"]["cost_of_funds"], "source": "World Bank WDI FR.INR.DPST, Nigeria 2025"},
+        "opex_rate": {"value": model["decision"]["threshold_basis"]["opex_rate"], "source": "ASSUMPTION"},
         "down_payment_share": {"value": num("spis_finance_equity_bgd") / 100, "source": "IDCOL equity share (IRENA 2016, p.20)"},
         "term_months": {"value": int(num("loan_term_rent_to_own")), "source": "Rent-to-own term (IRENA 2016, Box 6, p.23)"},
+        "long_term_months": {"value": 60, "source": "Decision D6: 5-year payback of 4 kWp pumps (IRENA 2016, p.13); the 60-month term is an assumption"},
         "lgd": {"value": model["decision"]["threshold_basis"]["lgd"], "source": "ASSUMPTION"},
         "threshold_pd": model["decision"]["threshold_pd"],
         "asset_as_collateral": True,

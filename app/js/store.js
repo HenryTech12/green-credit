@@ -1,7 +1,7 @@
 // Application state: applications, officer decisions and an append-only action log with undo.
 // Persisted in this browser only (localStorage). Every read/write is guarded: the app works without it.
 
-const KEY = "greencredit.v1";
+const KEY = "greencredit.v2";   // v2: decision D6 terms (22% rate, 60-month long term)
 let state = null;
 const listeners = new Set();
 
@@ -19,8 +19,8 @@ function load() {
 /** First visit: queue all demo applicants and seed a few decisions so the portfolio isn't empty. */
 export function init(demoApps, seedCount = 8) {
   state = load();
-  if (state && state.version === 1) return state;
-  state = { version: 1, officer: "Officer 1", seq: 0, applications: demoApps.map((a) => ({ ...a, status: "pending" })), log: [] };
+  if (state && state.version === 2) return state;
+  state = { version: 2, officer: "Officer 1", seq: 0, applications: demoApps.map((a) => ({ ...a, status: "pending" })), log: [] };
   const seedable = state.applications.filter((a) => a.score.recommendation !== "manual_review").slice(0, seedCount);
   for (const a of seedable) {
     record(a.appId, a.score.recommendation === "approve" ? "approved" : "declined", "AGREE",

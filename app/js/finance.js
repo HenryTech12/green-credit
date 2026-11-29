@@ -19,9 +19,10 @@ export function loanFor(asset, cfg, { units = 1, quoteUsd = null } = {}) {
   const down = capex * cfg.down_payment_share.value;
   const principalUsd = capex - down;
   const principalNgn = principalUsd * fx;
-  const months = cfg.term_months.value;
+  const months = asset.long_term ? cfg.long_term_months.value : cfg.term_months.value;   // decision D6
   const payment = annuity(principalNgn, cfg.interest_rate.value, months);
-  return { units, capexUsd: capex, downUsd: down, principalUsd, principalNgn, months,
+  const termSource = asset.long_term ? cfg.long_term_months.source : cfg.term_months.source;
+  return { units, capexUsd: capex, downUsd: down, principalUsd, principalNgn, months, termSource,
            rate: cfg.interest_rate.value, paymentNgn: payment, totalRepayNgn: payment * months };
 }
 

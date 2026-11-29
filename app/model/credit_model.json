@@ -2304,15 +2304,18 @@
   ]
  },
  "decision": {
-  "threshold_pd": 0.1728701406120761,
+  "threshold_pd": 0.2048767558971641,
   "threshold_basis": {
-   "lending_rate": 0.1845,
-   "lending_rate_source": "World Bank WDI FR.INR.LEND, Nigeria 2025",
-   "cost_rate": 0.08,
-   "cost_rate_source": "ASSUMPTION",
-   "lgd": 0.5,
-   "lgd_source": "ASSUMPTION",
-   "formula": "break-even PD = m / (m + LGD), m = lending_rate - cost_rate"
+   "lending_rate": 0.22,
+   "lending_rate_source": "DECISION D6: risk-based rate (Nigeria bank average 18.45%, WDI FR.INR.LEND 2025)",
+   "cost_of_funds": 0.1127,
+   "cost_of_funds_source": "World Bank WDI FR.INR.DPST, Nigeria deposit rate 2025",
+   "opex_rate": 0.03,
+   "opex_source": "ASSUMPTION",
+   "cost_rate": 0.1427,
+   "lgd": 0.3,
+   "lgd_source": "ASSUMPTION (D6): asset-backed, equipment recovered on default",
+   "formula": "break-even PD = m / (m + LGD), m = lending_rate - cost_of_funds - opex_rate"
   },
   "interval": "bootstrap 5th-95th percentile of PD",
   "low_confidence_rules": [
@@ -2348,28 +2351,28 @@
   "auc_logistic": 0.6605641497115295,
   "auc_gbm_benchmark": 0.6334559166433492,
   "brier": 0.08986005200708776,
-  "threshold_pd": 0.1728701406120761,
+  "threshold_pd": 0.2048767558971641,
   "confusion_matrix": {
-   "tn": 1459,
-   "fp": 155,
-   "fn": 146,
-   "tp": 40
+   "tn": 1531,
+   "fp": 83,
+   "fn": 156,
+   "tp": 30
   },
   "decision_mix": {
-   "approve": 0.7856,
-   "manual_review": 0.1717,
-   "decline": 0.0428
+   "approve": 0.8489,
+   "manual_review": 0.1283,
+   "decline": 0.0228
   },
   "fairness_ratios": {
    "owner_gender": {
-    "approval_rate_ratio": 0.9806859272606103,
-    "equal_opportunity_gap_pp": -0.2765523245904289,
+    "approval_rate_ratio": 0.9912925437733622,
+    "equal_opportunity_gap_pp": 0.42273656279703253,
     "actual_default_gap_pp": -1.4866831853687257,
     "mean_pd_gap_pp": 0.5134772876696183
    },
    "location": {
-    "approval_rate_ratio": 0.9601695524688636,
-    "equal_opportunity_gap_pp": -3.5565692169465812,
+    "approval_rate_ratio": 0.9677858315718809,
+    "equal_opportunity_gap_pp": -3.689266708134631,
     "actual_default_gap_pp": -0.4748857545386398,
     "mean_pd_gap_pp": 1.364353676534083
    }
