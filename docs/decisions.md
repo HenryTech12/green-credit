@@ -22,3 +22,20 @@ For solar dryers, every loan records before-and-after losses, so the portfolio g
 *Update, same day:* this was first decided as "36 of 39, 230×". Nigeria's active-agent series was then found to start only after its 2021 definition change (17.8 million agents in 2023), so it is excluded as not comparable. The decision (use active agents) is unchanged; only the figure moved.
 
 **Why active, not registered:** registered counts include dormant agents. Active agents are the ones generating the transaction history our credit score uses. The registered-agent version (39 of 42, 290×) is kept as a robustness check.
+
+## D3. Focus countries (2026-11-29)
+
+**Decision:** Nigeria (NGA), Senegal (SEN), Uganda (UGA), DR Congo (COD).
+
+Scored in `src/analysis/focus_countries.py` (`data/processed/focus_country_scores.csv`) on mobile money reach, SME credit gap, regional food loss and rural electricity gap. The ranking is **sensitive to weights**: Gabon ranks 1st under the brief's weights but 20th when impact is weighted up, and its credit figure is a 2009 survey. So the choice combined three tests: consistently ranked high, current and unflagged data, and a coherent story across regions.
+
+| Country | Why |
+|---|---|
+| Nigeria | Lowest SME credit of all reporters (0.04% of GDP, 2025); West Africa food loss 26.9% (highest sub-region). Caveat: agent data flagged (definition change). |
+| Senegal | 67% of adults have mobile money (2024); clean, current data; 70% of electricity is oil-fired, so solar assets displace fossil fuel |
+| Uganda | 68% mobile money ownership; 2,350 active agents per 100,000 adults; only 9.7% of firms have a bank loan (2013 survey, stale) |
+| DR Congo | 1% rural electricity access; SME loans 1.15% of GDP (2025); no active-agent data |
+
+## D4. Pilot country (2026-11-29)
+
+**Decision:** Nigeria, for the 1,000-SME pilot in Phase 5. The ColdHubs cold-room evidence comes from Nigeria, current local-currency SME data exist, and it has the largest SME credit gap. Because Nigeria's agent counts are flagged, the distribution-channel size will use Findex and registered-account data, with a note.
