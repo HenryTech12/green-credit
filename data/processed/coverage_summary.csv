@@ -11,7 +11,7 @@ fas_mm_accounts_registered_num,Registered mobile money accounts (number),IMF FAS
 fas_mm_accounts_active_per1k,"Active mobile money accounts per 1,000 adults",IMF FAS,42,38,2009,2025,402,304,BDI DJI DZA ERI ETH GNQ KEN MAR MOZ SOM STP TUN
 fas_mm_accounts_active_num,Active mobile money accounts (number),IMF FAS,42,38,2009,2025,402,321,BDI DJI DZA ERI ETH GNQ KEN MAR MOZ SOM STP TUN
 fas_sme_loans_combank_pct_gdp,"Outstanding SME loans, commercial banks (% of GDP)",IMF FAS,27,22,2004,2025,319,22,BFA CIV CPV DJI DZA EGY ERI ETH GAB GHA GMB GNB LBR LBY LSO MLI MOZ MRT NER SLE SOM STP SWZ TZA UGA ZAF ZWE
-fas_sme_loans_combank_xdc_mn,"Outstanding SME loans, commercial banks (domestic currency, millions)",IMF FAS,27,22,2004,2025,319,26,BFA CIV CPV DJI DZA EGY ERI ETH GAB GHA GMB GNB LBR LBY LSO MLI MOZ MRT NER SLE SOM STP SWZ TZA UGA ZAF ZWE
+fas_sme_loans_combank_xdc,"Outstanding SME loans, commercial banks (domestic currency, full units; see FAS_SCALE_ATTR)",IMF FAS,27,22,2004,2025,319,26,BFA CIV CPV DJI DZA EGY ERI ETH GAB GHA GMB GNB LBR LBY LSO MLI MOZ MRT NER SLE SOM STP SWZ TZA UGA ZAF ZWE
 fas_sme_loanacc_combank_num,"SME loan accounts, commercial banks (number)",IMF FAS,30,22,2004,2025,337,15,BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB LBR MLI MOZ MRT NER NGA SDN SEN SLE SOM SWZ TUN ZAF
 fas_sme_loanacc_combank_pct_nfc,"SME loan accounts (% of non-financial corporation loan accounts), commercial banks",IMF FAS,27,20,2004,2025,309,0,BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB KEN LBR MLI MOZ MRT NER NGA RWA SDN SEN SLE SOM SWZ TUN TZA ZAF
 fas_sme_borrowers_combank_num,"SME borrowers, commercial banks (number)",IMF FAS,29,22,2004,2025,320,23,BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB KEN LBR MAR MLI MOZ MRT NER NGA SDN SEN SLE SOM SWZ ZAF

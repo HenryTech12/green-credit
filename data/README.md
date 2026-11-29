@@ -21,8 +21,14 @@ Scope: the 54 African countries in `src/data/africa.py` (ISO3). All downloads we
 | `imf_fas_africa_selected.csv` | The same, filtered to FA22, FA18, FA57, FA5, FA67, FA63, OUTL, LOANACC and FA21 |
 | `worldbank_africa_long.csv` | Findex, Enterprise Surveys and WDI indicators, 54 countries plus SSF/MEA/WLD aggregates. API nulls kept as NaN. |
 | `un_sdg_12_3_1_africa.csv` | SDG 12.3.1 food loss (regions only) and food waste (countries and regions) |
-| `key_indicators_long.csv` | One fixed definition per indicator (see `src/data/build_indicators.py`), ready for charts |
+| `key_indicators_long.csv` | One fixed definition per indicator (see `src/data/build_indicators.py`), ready for charts. The `flag` column holds `series_break`, `suspect_value` or `possible_break`; values are never changed. |
+| `latest_values.csv` | Latest value per country and indicator, with `stale` = True for FAS SME values before 2020 and Enterprise Survey years before 2015 |
+| `imf_fas_missing_obs.csv` | Every FAS observation with no value: `status_only` (218) and `empty_obs` (15,464 placeholders with no value and no status) |
+| `food_loss_regional_proxy.csv` | Each country with the **regional** SDG food loss % of its UN M49 sub-region, `proxy=True`. Not country data. |
+| `headline_facts.csv` | The headline numbers used in the pitch, each with one definition, years and exclusions |
 | `coverage_summary.csv` | Coverage per indicator: countries, years and the list of missing countries |
+
+Every known data problem and how we handle it is listed in **`assumptions/known_data_issues.csv`**.
 
 ---
 
@@ -34,15 +40,16 @@ Scope: the 54 African countries in `src/data/africa.py` (ISO3). All downloads we
 * **Citation:** International Monetary Fund (2026). *Financial Access Survey (FAS)*, dataflow IMF.STA:FAS 9.0.0. Retrieved 2026-11-29 from api.imf.org.
 * **Codes checked against `CL_FAS_INDICATOR` (v4.1.0) in the structure file:** FA22 Branches excluding headquarters; FA18 ATMs; FA57 Registered mobile money agent outlets; FA5 Active mobile money agent outlets; FA67 Registered mobile money accounts; FA63 Active mobile money accounts; OUTL Outstanding loans; LOANACC Loan accounts; FA21 Borrowers. The SME counterparty code is **`SMES`** (CL_SECTOR "Small and medium enterprises (SMEs)"). Branches use sector `COMBANK` (commercial banks).
 * **Dimensions:** COUNTRY.INDICATOR.SECTOR.COUNTERPARTY_SECTOR.SEX.TYPE_OF_TRANSFORMATION.FREQUENCY. Units (`TYPE_OF_TRANSFORMATION`): NUM, PHTADLT_NUM (per 100,000 adults), PTADLT_NUM (per 1,000 adults), PTKM2_NUM, POGDP (% of GDP), XDC (domestic currency), PONFC (% of non-financial corporation loan accounts or borrowers).
-* **Scale:** SME loans in XDC have `SCALE=6` (millions of domestic currency). POGDP and count series have `SCALE=0`.
+* **Scale (correction to the original brief):** SME loans in XDC carry `SCALE=6`, but **`OBS_VALUE` is already in full domestic-currency units, not millions.** Dividing the XDC value by WDI GDP (current LCU) reproduces FAS's own % of GDP series with no 10⁶ factor in 309 of 309 country-years. `build_indicators.py` re-checks this on every run and stops if it fails. Never multiply by 10^SCALE. The series is named `fas_sme_loans_combank_xdc`.
 * **Coverage:** 52 of 54 countries have data, 2004–2025.
 * **Missing data and known issues:**
   * **Eritrea (ERI) and Somalia (SOM): no series at all.** The responses contain zero series.
-  * **STATUS-only observations:** 218 of the selected observations have a `STATUS` but no `OBS_VALUE` (e.g. `N/D`, `NA`, or notes such as `/temp removed 233682` and `849.24025 - Removed - Temp`). These are **missing**. The numbers inside STATUS notes are never used.
-  * **Nigeria, registered agents (FA57 NUM):** 129,154 (2020) → 10,297,655 (2021) → 22,883,322 (2022). This is almost certainly a definition change. Flag it, don't trend through it.
-  * **Kenya, agents 2025:** active (FA5) = registered (FA57) = 473,536. Up to 2024 they differ (e.g. 381,116 vs 395,366). The 2025 active figure is probably a copy of the registered one.
+  * **STATUS-only observations:** 218 of the selected observations have a `STATUS` but no `OBS_VALUE` (e.g. `N/D`, `NA`, or notes such as `/temp removed 233682` and `849.24025 - Removed - Temp`). These are **missing**, and the numbers inside STATUS notes are never used. A further **15,464** observations are empty placeholders (a year with no value and no status). All are listed in `processed/imf_fas_missing_obs.csv`.
+  * **Nigeria, registered agents (FA57 NUM):** 129,154 (2020) → 10,297,655 (2021) → 22,883,322 (2022). This is almost certainly a definition change. Flagged `series_break` in 2021, and excluded from headline facts and trend lines across 2020–2021.
+  * **Kenya, agents 2025:** active (FA5) = registered (FA57) = 473,536. Up to 2024 they differ (e.g. 381,116 vs 395,366). The 2025 active figure is probably a copy of the registered one. Flagged `suspect_value`, so active-vs-registered comparisons use Kenya 2024.
   * **Kenya, SME loans % of GDP:** the latest value is 2011 (0.06%), so it is stale. Several other countries' latest SME values are also old (CAF 2017, AGO 2018, SDN 2013).
-  * SME lending series (OUTL, LOANACC, FA21 with `SMES`) cover only **27–30 countries**.
+  * SME lending series (OUTL, LOANACC, FA21 with `SMES`) cover only **27–30 countries**. Values before 2020 are marked `stale` in `latest_values.csv`. For SME loans % of GDP that is KEN 2011, SDN 2013, CAF 2017 and AGO 2018. Current-state charts use only 2020+ values (23 countries) and list the excluded ones.
+  * **Automatic break check:** 208 observations change more than 5× from the previous reported year and are flagged `possible_break`. Most are early mobile-money rollout years. Some look like reporting problems, e.g. Congo's active agents (23,336 in 2019 → 52 in 2022) and active accounts (826,778 in 2021 → 15,471 in 2022), and Seychelles' active accounts in 2024. Review a flagged country-year before using it.
 
 ## 2. World Bank Global Findex (source 28)
 
@@ -60,7 +67,7 @@ Scope: the 54 African countries in `src/data/africa.py` (ISO3). All downloads we
 * **Indicators:** IC.FRM.FIN.FIN12 (% firms using banks to finance investments), FIN14 (% with a bank loan or line of credit), FIN16 (% identifying access to finance as a major constraint), FIN21 (% whose recent loan application was rejected), FIN10 (collateral value, % of loan), FIN11 (% of loans requiring collateral), IC.FRM.OBS.OBST1 (% choosing access to finance as their biggest obstacle), IC.FRM.INFRA.IN12 (electricity a major constraint), IN4_C (losses from outages, % of sales), IN9 (% owning or sharing a generator), IN14 (% of products lost to breakage or spoilage in domestic shipping).
 * **Microdata were NOT downloaded** (they require registration).
 * **Licence / citation:** as for Findex. World Bank, *Enterprise Surveys* (www.enterprisesurveys.org), via the WB Indicators API.
-* **Coverage and gaps:** 35–47 countries. **The API source was last updated 2022-03-25 and the latest year is 2020.** Each country has one survey year, ranging from 2006 to 2020. Newer survey rounds (2021+) are on enterprisesurveys.org but not in this API. They were not fetched.
+* **Coverage and gaps:** 35–47 countries. **The API source was last updated 2022-03-25 and the latest year is 2020.** Each country has one survey year, ranging from 2006 to 2020. Newer survey rounds (2021+) are on enterprisesurveys.org but not in this API. They were not fetched, because that host is not on the network allowlist. Every value keeps its own survey year. `latest_values.csv` marks survey years before 2015 as `stale`, and charts must show the survey year.
 
 ## 4. World Development Indicators, energy and context (source 2)
 
@@ -78,6 +85,7 @@ Scope: the 54 African countries in `src/data/africa.py` (ISO3). All downloads we
   * **Food loss (12.3.1a) is published for regions only. There are no country values for any African country.** Africa-related regions: Sub-Saharan Africa, Northern, Western, Eastern, Middle and Southern Africa, LDCs, World; 2015–2023. The aggregate "Africa" (M49 002) is not published for food loss.
   * Product-group breakdowns (cereals & pulses, fruits & vegetables, roots & tubers, animal products) exist **only for World**.
   * Regional values are almost flat from 2020 to 2023 (e.g. SSA 23.0%). All records have Observation Status `A` and Nature `N`.
+  * **How we handle the missing country values:** `processed/food_loss_regional_proxy.csv` gives each country the published value of its UN M49 sub-region (membership from the official SDG GeoArea tree, `raw/un_sdg/catalog_geoarea_tree.json`) with `proxy=True`. Charts and the app must label it "regional value". It is never an estimate for the country.
   * Food waste (12.3.1b) has country values for all 54 countries (2018/2019–2022). This is household, retail and food-service waste, **not** post-harvest loss.
 * Country mapping: M49 numeric codes are mapped to ISO3 with `pycountry`, and all 54 names were checked against the SDG area names.
 
@@ -118,7 +126,7 @@ Generated from `processed/coverage_summary.csv`.
 | `fas_mm_accounts_active_per1k` | Active mobile money accounts per 1,000 adults | 42 | 38 | 2009–2025 | BDI DJI DZA ERI ETH GNQ KEN MAR MOZ SOM STP TUN |
 | `fas_mm_accounts_active_num` | Active mobile money accounts (number) | 42 | 38 | 2009–2025 | BDI DJI DZA ERI ETH GNQ KEN MAR MOZ SOM STP TUN |
 | `fas_sme_loans_combank_pct_gdp` | Outstanding SME loans, commercial banks (% of GDP) | 27 | 22 | 2004–2025 | BFA CIV CPV DJI DZA EGY ERI ETH GAB GHA GMB GNB LBR LBY LSO MLI MOZ MRT NER SLE SOM STP SWZ TZA UGA ZAF ZWE |
-| `fas_sme_loans_combank_xdc_mn` | Outstanding SME loans, commercial banks (domestic currency, millions) | 27 | 22 | 2004–2025 | BFA CIV CPV DJI DZA EGY ERI ETH GAB GHA GMB GNB LBR LBY LSO MLI MOZ MRT NER SLE SOM STP SWZ TZA UGA ZAF ZWE |
+| `fas_sme_loans_combank_xdc` | Outstanding SME loans, commercial banks (domestic currency, full units; see FAS_SCALE_ATTR) | 27 | 22 | 2004–2025 | BFA CIV CPV DJI DZA EGY ERI ETH GAB GHA GMB GNB LBR LBY LSO MLI MOZ MRT NER SLE SOM STP SWZ TZA UGA ZAF ZWE |
 | `fas_sme_loanacc_combank_num` | SME loan accounts, commercial banks (number) | 30 | 22 | 2004–2025 | BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB LBR MLI MOZ MRT NER NGA SDN SEN SLE SOM SWZ TUN ZAF |
 | `fas_sme_loanacc_combank_pct_nfc` | SME loan accounts (% of non-financial corporation loan accounts), commercial banks | 27 | 20 | 2004–2025 | BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB KEN LBR MLI MOZ MRT NER NGA RWA SDN SEN SLE SOM SWZ TUN TZA ZAF |
 | `fas_sme_borrowers_combank_num` | SME borrowers, commercial banks (number) | 29 | 22 | 2004–2025 | BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB KEN LBR MAR MLI MOZ MRT NER NGA SDN SEN SLE SOM SWZ ZAF |
@@ -151,3 +159,15 @@ Generated from `processed/coverage_summary.csv`.
 | `EG.FEC.RNEW.ZS` | Renewable energy consumption (% of total final energy consumption) | 54 | 54 | 1990–2022 | — |
 | `NY.GDP.MKTP.CN` | GDP (current LCU) | 54 | 52 | 1960–2025 | — |
 | `SP.POP.TOTL` | Population, total | 54 | 54 | 1960–2025 | — |
+
+## 8. Headline facts (from `processed/headline_facts.csv`)
+
+| Fact | Value | Years |
+|---|---|---|
+| Mobile money agent outlets, active (FA5), outnumber commercial bank branches (both per 100,000 adults, same year) | 36 of 39 countries; median ratio 230x | 2013-2025 (latest common year per country) |
+| Mobile money agent outlets, registered (FA57), outnumber commercial bank branches (both per 100,000 adults, same year) | 39 of 42 countries; median ratio 290x | 2013-2025 (latest common year per country) |
+| Countries whose latest outstanding SME loans from commercial banks are below 3% of GDP | 13 of 27 reporting countries | latest per country, 2011-2025 |
+| Same, only countries whose latest value is 2020 or later | 10 of 23 countries; median 3.49% of GDP | 2020-2025 |
+| Food loss after harvest up to (not incl.) retail, all products: Sub-Saharan Africa vs World | SSA 23.0% vs World 13.3% | 2023 |
+
+Agent figures use one agent definition each, compare branches in the same country and year, and exclude flagged observations.

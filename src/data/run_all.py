@@ -12,7 +12,8 @@ sys.path.insert(0, str(ROOT))
 from src.data.fetch import write_checksums
 
 DOWNLOAD = ["download_imf_fas", "download_worldbank", "download_un_sdg", "download_impact_sources"]
-PROCESS = ["process_imf_fas", "process_worldbank", "process_un_sdg", "build_indicators"]
+PROCESS = ["process_imf_fas", "process_worldbank", "process_un_sdg", "food_loss_proxy",
+           "build_indicators", "headline_facts"]
 
 if __name__ == "__main__":
     steps = (DOWNLOAD if "--download" in sys.argv else []) + PROCESS

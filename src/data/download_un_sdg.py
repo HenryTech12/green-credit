@@ -17,6 +17,7 @@ URL = "https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode={s}&pageSize=
 if __name__ == "__main__":
     fetch("https://unstats.un.org/sdgapi/v1/sdg/Series/List?allreleases=false", "un_sdg", "catalog_series_list.json")
     fetch("https://unstats.un.org/sdgapi/v1/sdg/GeoArea/List", "un_sdg", "catalog_geoarea_list.json")
+    fetch("https://unstats.un.org/sdgapi/v1/sdg/GeoArea/Tree", "un_sdg", "catalog_geoarea_tree.json")
     for s in SERIES:
         p = fetch(URL.format(s=s), "un_sdg", f"{s}.json", timeout=300)
         if p:
