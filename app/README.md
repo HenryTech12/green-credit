@@ -15,7 +15,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. The site appe
 ## Views
 | View | What it does |
 |---|---|
-| Business owner | Choose a demo business and equipment. See price, loan, monthly repayment, whether the equipment's income covers the repayment, projected impact (low/base/high, with sources), and the plain-language reasons from the credit model. Apply. |
+| Business owner | Shows who lends: a licensed partner lender (illustrative), with the platform as scorer and router (decision D5). Choose a demo business and equipment. See price, loan, monthly repayment, whether the equipment's income covers the repayment, projected impact (low/base/high, with sources), and the plain-language reasons from the credit model. Apply. |
 | Loan officer | Queue with model score, 90% range, confidence and reasons. Every loan needs a human decision **and a reason code**; overrides need a note and are flagged. Append-only action log with undo and CSV export. Owner gender is not shown here. |
 | Portfolio & impact | Loan book, expected loss, overrides, summed impact ranges of approved loans (unquantified metrics are never counted as zero), and decisions by gender and location. |
 

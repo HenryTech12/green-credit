@@ -39,3 +39,19 @@ Scored in `src/analysis/focus_countries.py` (`data/processed/focus_country_score
 ## D4. Pilot country (2026-11-29)
 
 **Decision:** Nigeria, for the 1,000-SME pilot in Phase 5. The ColdHubs cold-room evidence comes from Nigeria, current local-currency SME data exist, and it has the largest SME credit gap. Because Nigeria's agent counts are flagged, the distribution-channel size will use Findex and registered-account data, with a note.
+
+## D5. Who lends: platform + licensed partner lender (2026-11-29)
+
+**Decision:** Green SME Credit is a **fintech platform, not a lender**. Loans are made and held by a **licensed partner lender** (illustratively a microfinance bank or commercial bank). No real institution is named; every reference in the app says "illustrative".
+
+| Role | Who | Responsibilities |
+|---|---|---|
+| Lender | Licensed partner lender (e.g. microfinance bank or commercial bank) | Provides the capital, holds the loan and the default risk, meets lending regulation, its officers make every credit decision |
+| Platform | Green SME Credit | Credit scoring from mobile money data, officer workflow and audit log, impact measurement and reporting |
+| Mobile money operator | The applicant's existing provider | Shares transaction history **with the customer's consent**; pays out and collects repayments through its agents |
+| Equipment supplier | Solar / cold-chain vendors | Installs and services equipment; helps recover it on default (rent-to-own) |
+| Funders (optional) | Development finance institutions, climate funds | Cheaper green credit lines or partial grants that lower the borrower's cost |
+
+**Why:** the brief asks how *fintech providers* can expand access to finance, and partnering with a licensed lender is the usual route. It also mirrors our sources: IDCOL in Bangladesh lends through partner organisations and blends credit with grants (IRENA 2016, Box 5 and p.20), and SunFarmer's rent-to-own model uses cooperatives to collect payments (IRENA 2016, Box 6).
+
+**Open item, to verify before the pitch:** which licence types may lend in Nigeria under current Central Bank of Nigeria rules (e.g. whether payment service banks may lend). This was not checked in this project.

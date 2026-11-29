@@ -160,6 +160,14 @@ def build_config(num, model):
         "lgd": {"value": model["decision"]["threshold_basis"]["lgd"], "source": "ASSUMPTION"},
         "threshold_pd": model["decision"]["threshold_pd"],
         "asset_as_collateral": True,
+        "operating_model": {
+            "note": "Illustrative. No real institution is named (docs/decisions.md D5).",
+            "lender": "Partner lender: a licensed microfinance bank or commercial bank (illustrative)",
+            "platform": "Green SME Credit: scoring, officer workflow, impact reporting (fintech platform, not the lender)",
+            "mobile_money": "The applicant's mobile money provider: shares history with consent; pays out and collects via agents",
+            "supplier": "Equipment supplier: installs, services, helps recover equipment on default",
+            "funders": "Optional: development finance or climate funds for cheaper green credit lines",
+        },
         "officer_reason_codes": [
             {"code": "AGREE", "text": "Agree with the model recommendation"},
             {"code": "INCOME_VERIFIED", "text": "Income verified with agent / invoices"},

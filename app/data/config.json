@@ -25,6 +25,14 @@
  },
  "threshold_pd": 0.1728701406120761,
  "asset_as_collateral": true,
+ "operating_model": {
+  "note": "Illustrative. No real institution is named (docs/decisions.md D5).",
+  "lender": "Partner lender: a licensed microfinance bank or commercial bank (illustrative)",
+  "platform": "Green SME Credit: scoring, officer workflow, impact reporting (fintech platform, not the lender)",
+  "mobile_money": "The applicant's mobile money provider: shares history with consent; pays out and collects via agents",
+  "supplier": "Equipment supplier: installs, services, helps recover equipment on default",
+  "funders": "Optional: development finance or climate funds for cheaper green credit lines"
+ },
  "officer_reason_codes": [
   {
    "code": "AGREE",

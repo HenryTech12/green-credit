@@ -20,7 +20,7 @@ export function renderOfficer(root, ctx, focusId) {
   root.replaceChildren();
 
   const officerField = el("div", { class: "field", style: "max-width:260px" },
-    el("label", { for: "officerName" }, "Signed in as"),
+    el("label", { for: "officerName" }, "Signed in as (partner-lender officer)"),
     el("input", { type: "text", id: "officerName", value: st.officer, autocomplete: "off",
       onchange: (e) => store.setOfficer(e.target.value.trim()) }));
 
@@ -70,6 +70,7 @@ function detail(a, ctx, root) {
     // It is used only in the portfolio's governance table to monitor outcomes by group.
     el("p", { class: "muted small" }, `${a.applicantId} · ${SECTOR[a.sector]} · ${a.location} · `,
       a.source === "owner" ? "submitted in the owner view" : "demo application", " · SYNTHETIC"),
+    el("p", { class: "small muted" }, `Lender: ${ctx.cfg.operating_model.lender}. You decide; the platform's model only recommends.`),
     el("h3", {}, "Credit score"),
     el("p", { class: "num" }, `Probability of default ${fmtPct(s.pd)} (90% range ${fmtPct(s.lo)}–${fmtPct(s.hi)}). `,
       `Break-even cut-off ${fmtPct(t)}.`),
