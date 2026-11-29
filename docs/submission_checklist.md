@@ -6,7 +6,7 @@
 | Team name and all members on the title slide | Team Phantom: Fakorode Henry (Software engineer), Isaiah Oluwadamilare (Project manager), in `docs/pitch_deck_outline.md` slide 1 · **to do:** build the PDF |
 | Pitch deck: one PDF, **≤ 12 slides** | Outline has exactly 12 slides (`docs/pitch_deck_outline.md`) · **to do:** design and export the PDF |
 | Demo video **< 10 MB** (MP4/MOV/MKV) | Script and ffmpeg settings in `docs/demo_script.md` · **to do:** record and compress |
-| Everything publicly accessible | GitHub repo: https://github.com/HenryTech12/green-credit (**check it is set to public**) · live demo: https://henrytech12.github.io/green-credit/ (**needs Pages enabled**, see README §6) |
+| Everything publicly accessible | GitHub repo: https://github.com/HenryTech12/green-credit (**public**) · live demo: https://henrytech12.github.io/green-credit/ (**live**: deployed by GitHub Actions on 2026-11-29; tested on desktop and phone) |
 | README explaining deployment | `README.md` §4 (run), §5 (reproduce), §6 (deploy); `app/README.md` |
 | No late submissions | Submit before the deadline; keep 1 hour spare for upload problems |
 
@@ -21,8 +21,8 @@
 | **Presentation & pitch (10%)** | 12-slide outline with one headline and one chart per slide; 75-second demo script |
 
 ## Final pre-submission checks
-- [ ] Repository is **public**; README renders; live demo URL loads on a phone
-- [ ] GitHub Actions run **Deploy app to GitHub Pages** is green
+- [x] Repository is **public**; live demo URL loads (tested on desktop and phone width)
+- [x] GitHub Actions run **Deploy app to GitHub Pages** is green (scoring parity test + deploy)
 - [ ] PDF has 12 slides or fewer; title slide lists Team Phantom and both members
 - [ ] Slides 6–9 carry "SYNTHETIC – illustrative only"
 - [ ] Video < 10 MB (`ls -lh`), plays in a browser
