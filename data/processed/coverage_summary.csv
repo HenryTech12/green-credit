@@ -1,0 +1,46 @@
+indicator,label,source,countries_with_any_data,countries_latest_2021_or_later,first_year,last_year,n_obs,n_flagged_missing,countries_missing
+fas_branches_combank_per100k,"Commercial bank branches excl. HQ per 100,000 adults",IMF FAS,52,48,2004,2025,1065,4,ERI SOM
+fas_branches_combank_num,Commercial bank branches excl. HQ (number),IMF FAS,52,48,2004,2025,1067,4,ERI SOM
+fas_atms_per100k,"ATMs per 100,000 adults",IMF FAS,52,48,2004,2025,960,13,ERI SOM
+fas_mm_agents_registered_per100k,"Registered mobile money agent outlets per 100,000 adults",IMF FAS,42,38,2007,2025,419,315,BDI COD CPV DJI DZA ERI GNQ LBR MAR SLE SOM STP
+fas_mm_agents_registered_num,Registered mobile money agent outlets (number),IMF FAS,42,38,2007,2025,419,335,BDI COD CPV DJI DZA ERI GNQ LBR MAR SLE SOM STP
+fas_mm_agents_active_per100k,"Active mobile money agent outlets per 100,000 adults",IMF FAS,39,35,2009,2025,354,308,BDI COD CPV DJI DZA EGY ERI ETH GNQ MAR MOZ SOM STP TUN TZA
+fas_mm_agents_active_num,Active mobile money agent outlets (number),IMF FAS,39,35,2009,2025,354,328,BDI COD CPV DJI DZA EGY ERI ETH GNQ MAR MOZ SOM STP TUN TZA
+fas_mm_accounts_registered_per1k,"Registered mobile money accounts per 1,000 adults",IMF FAS,46,42,2007,2025,485,325,BDI CPV DJI DZA ERI GNQ SOM STP
+fas_mm_accounts_registered_num,Registered mobile money accounts (number),IMF FAS,46,42,2007,2025,485,344,BDI CPV DJI DZA ERI GNQ SOM STP
+fas_mm_accounts_active_per1k,"Active mobile money accounts per 1,000 adults",IMF FAS,42,38,2009,2025,402,304,BDI DJI DZA ERI ETH GNQ KEN MAR MOZ SOM STP TUN
+fas_mm_accounts_active_num,Active mobile money accounts (number),IMF FAS,42,38,2009,2025,402,321,BDI DJI DZA ERI ETH GNQ KEN MAR MOZ SOM STP TUN
+fas_sme_loans_combank_pct_gdp,"Outstanding SME loans, commercial banks (% of GDP)",IMF FAS,27,22,2004,2025,319,22,BFA CIV CPV DJI DZA EGY ERI ETH GAB GHA GMB GNB LBR LBY LSO MLI MOZ MRT NER SLE SOM STP SWZ TZA UGA ZAF ZWE
+fas_sme_loans_combank_xdc_mn,"Outstanding SME loans, commercial banks (domestic currency, millions)",IMF FAS,27,22,2004,2025,319,26,BFA CIV CPV DJI DZA EGY ERI ETH GAB GHA GMB GNB LBR LBY LSO MLI MOZ MRT NER SLE SOM STP SWZ TZA UGA ZAF ZWE
+fas_sme_loanacc_combank_num,"SME loan accounts, commercial banks (number)",IMF FAS,30,22,2004,2025,337,15,BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB LBR MLI MOZ MRT NER NGA SDN SEN SLE SOM SWZ TUN ZAF
+fas_sme_loanacc_combank_pct_nfc,"SME loan accounts (% of non-financial corporation loan accounts), commercial banks",IMF FAS,27,20,2004,2025,309,0,BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB KEN LBR MLI MOZ MRT NER NGA RWA SDN SEN SLE SOM SWZ TUN TZA ZAF
+fas_sme_borrowers_combank_num,"SME borrowers, commercial banks (number)",IMF FAS,29,22,2004,2025,320,23,BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB KEN LBR MAR MLI MOZ MRT NER NGA SDN SEN SLE SOM SWZ ZAF
+fas_sme_borrowers_combank_pct_nfc,"SME borrowers (% of non-financial corporation borrowers), commercial banks",IMF FAS,27,20,2004,2025,293,0,BFA CIV CPV DJI DZA EGY ERI ETH GHA GMB GNB KEN LBR MAR MLI MOZ MRT NER NGA RWA SDN SEN SLE SOM SWZ TZA ZAF
+IC.FRM.FIN.FIN10,Value of collateral needed for a loan (% of the loan amount),worldbank_enterprise_surveys,43,0,2006,2020,81,624,COM DZA ERI GAB GIN GNB GNQ LBY SOM STP SYC
+IC.FRM.FIN.FIN11,Proportion of loans requiring collateral (%),worldbank_enterprise_surveys,46,0,2006,2020,87,618,COM DZA GNB GNQ LBY SOM STP SYC
+IC.FRM.FIN.FIN12,Percent of firms using banks to finance investments,worldbank_enterprise_surveys,47,0,2006,2020,88,617,COM DZA GNQ LBY SOM STP SYC
+IC.FRM.FIN.FIN14,Percent of firms with a bank loan/line of credit,worldbank_enterprise_surveys,47,0,2006,2020,88,617,COM DZA GNQ LBY SOM STP SYC
+IC.FRM.FIN.FIN16,Percent of firms identifying access to finance as a major constraint,worldbank_enterprise_surveys,47,0,2006,2020,88,617,COM DZA GNQ LBY SOM STP SYC
+IC.FRM.FIN.FIN21,Percent of firms whose recent loan application was rejected,worldbank_enterprise_surveys,35,0,2011,2020,44,661,AGO BFA BWA COG COM CPV DZA ERI GAB GNB GNQ LBY MUS SOM SSD STP SYC TCD ZAF
+IC.FRM.INFRA.IN12,Percent of firms identifying electricity as a major constraint,worldbank_enterprise_surveys,47,0,2006,2020,88,617,COM DZA GNQ LBY SOM STP SYC
+IC.FRM.INFRA.IN14,Proportion of products lost to breakage or spoilage during shipping to domestic markets (%),worldbank_enterprise_surveys,42,0,2006,2020,74,631,CAF COG COM CPV DZA ERI GAB GNQ LBY SOM STP SYC
+IC.FRM.INFRA.IN4_C,"If there were outages, average losses due to electrical outages (% of annual sales)",worldbank_enterprise_surveys,47,0,2006,2020,88,617,COM DZA GNQ LBY SOM STP SYC
+IC.FRM.INFRA.IN9,Percent of firms owning or sharing a generator,worldbank_enterprise_surveys,47,0,2006,2020,88,617,COM DZA GNQ LBY SOM STP SYC
+IC.FRM.OBS.OBST1,Percent of firms choosing access to finance as their biggest obstacle,worldbank_enterprise_surveys,47,0,2006,2020,88,617,COM DZA GNQ LBY SOM STP SYC
+account.t.d,Account (% age 15+),worldbank_findex,48,41,2011,2024,195,93,CPV ERI GNB GNQ STP SYC
+account.t.d.1,"Account, women (% age 15+)",worldbank_findex,46,40,2011,2024,178,110,BDI CPV ERI GNB GNQ SSD STP SYC
+account.t.d.9,"Account, rural (% age 15+)",worldbank_findex,40,40,2024,2024,40,248,AGO BDI CAF CPV DJI ERI GNB GNQ RWA SDN SOM SSD STP SYC
+borrow.any.t.d,Borrowed any money (% age 15+),worldbank_findex,47,41,2014,2024,157,131,CPV DJI ERI GNB GNQ STP SYC
+fin22a,Borrowed from a formal bank or similar financial institution (% age 15+),worldbank_findex,47,41,2014,2024,157,131,CPV DJI ERI GNB GNQ STP SYC
+fin22a.22a1.22g.d,Borrowed any money from a formal bank or similar financial institution or using a mobile money account (% age 15+),worldbank_findex,47,41,2014,2024,157,131,CPV DJI ERI GNB GNQ STP SYC
+fin22e,Borrowed to start or operate a business (% age 15+),worldbank_findex,47,40,2014,2024,117,171,CPV DJI ERI GNB GNQ STP SYC
+g20.any,Made or received a digital payment (% age 15+),worldbank_findex,47,41,2014,2024,157,131,CPV DJI ERI GNB GNQ STP SYC
+g20.made,Made a digital payment (% age 15+),worldbank_findex,47,40,2014,2024,154,134,CPV DJI ERI GNB GNQ STP SYC
+mobileaccount.t.d,Mobile money account (% age 15+),worldbank_findex,42,39,2014,2024,145,143,AGO CAF CPV DJI DZA ERI GNB GNQ LBY SDN STP SYC
+mobileaccount.t.d.1,"Mobile money account, women (% age 15+)",worldbank_findex,36,34,2014,2024,103,185,AGO BDI CAF CPV DJI DZA ERI ETH GNB GNQ LBY MAR NER SDN SSD STP SYC TUN
+mobileaccount.t.d.9,"Mobile money account, rural (% age 15+)",worldbank_findex,33,33,2024,2024,33,255,AGO BDI CAF CPV DJI DZA ERI ETH GNB GNQ LBY MAR MRT NER RWA SDN SOM SSD STP SYC TUN
+EG.ELC.ACCS.RU.ZS,"Access to electricity, rural (% of rural population)",worldbank_wdi,54,52,1990,2024,1364,2200,
+EG.ELC.ACCS.ZS,Access to electricity (% of population),worldbank_wdi,54,54,1990,2024,1561,2003,
+EG.FEC.RNEW.ZS,Renewable energy consumption (% of total final energy consumption),worldbank_wdi,54,54,1990,2022,1727,1837,
+NY.GDP.MKTP.CN,GDP (current LCU),worldbank_wdi,54,52,1960,2025,3254,310,
+SP.POP.TOTL,"Population, total",worldbank_wdi,54,54,1960,2025,3564,0,
