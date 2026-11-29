@@ -100,13 +100,16 @@ Official reports were downloaded unchanged to `raw/impact_sources/`. Each figure
 | FAO (2019) *The State of Food and Agriculture 2019* | CC BY-NC-SA 3.0 IGO | https://openknowledge.fao.org/3/ca6030en/ca6030en.pdf |
 | UNEP & FAO (2022) *Sustainable Food Cold Chains* | CC BY-NC-SA 3.0 IGO | https://openknowledge.fao.org/3/cc0923en/cc0923en.pdf |
 | FAO/GACSA (2017) *Practice brief: Solar-powered irrigation systems* | © FAO | https://www.fao.org/fileadmin/user_upload/gacsa/docs/GACSA_Practice_brief_SolarIrrigation_v5.pdf |
+| IPCC (2006) *Guidelines for National GHG Inventories*, Vol. 2, Ch. 1 and Ch. 2 | © IPCC/IGES, free public download | https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html |
 
 Caveats:
 * ColdHubs figures (UNEP/FAO 2022, Box 29) are **company-reported** (personal communication) and cited in the report. They are not independently evaluated.
 * Emission factors (FAO/GACSA Table 1) are global life-cycle values, not African grid factors.
-* **NEEDS_SOURCE:** solar dryer loss reduction, solar dryer cost, diesel pump fuel use, diesel CO₂ per litre, pumping energy (kWh/year).
+* **Diesel CO₂:** per **kg** is derived from IPCC Table 1.2 (energy content) × Table 1.4 (CO₂ factor): 3.19 kg CO₂/kg (range 3.01–3.24). Converting to per **litre** still needs an official diesel density.
+* **NEEDS_SOURCE:** solar dryer loss reduction, solar dryer cost, diesel pump fuel use, diesel CO₂ per litre (density), pumping energy (kWh/year).
+* **Cold-room plan:** in impact scenarios, the company-reported ColdHubs figures are used only as the **high** case. The low case uses FAO 2011 official loss shares.
 
-**Access notes:** FAO's servers return HTTP 403 to the Python `requests` client but serve `curl` with its default User-Agent. Those PDFs were fetched with plain curl, respecting openknowledge.fao.org's robots.txt (PDF paths allowed, crawl-delay 10 s). The UNEP repository (wedocs.unep.org) serves a bot challenge page. We did **not** try to get past it; the same report was taken from FAO's repository instead.
+**Access notes:** FAO's servers return HTTP 403 to the Python `requests` client but serve `curl` with its default User-Agent. Those PDFs were fetched with plain curl, respecting openknowledge.fao.org's robots.txt (PDF paths allowed, crawl-delay 10 s). The UNEP repository (wedocs.unep.org) serves a bot challenge page. We did **not** try to get past it; the same report was taken from FAO's repository instead. Other sites tried for the missing parameters: www.mdpi.com returns "Access Denied" to automated clients (not bypassed). cgspace.cgiar.org returned HTTP 429 (rate limit). link.springer.com redirects through a cookie service, idp.springer.com, which is not on the allowlist.
 
 ## 7. Coverage per key indicator (54 countries)
 
