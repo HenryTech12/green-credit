@@ -44,6 +44,9 @@ INDICATORS = {
         "EG.FEC.RNEW.ZS": "Renewable energy consumption (% of total final energy consumption)",
         "NY.GDP.MKTP.CN": "GDP (current LCU)",
         "SP.POP.TOTL": "Population, total",
+        "FB.AST.NPER.ZS": "Bank nonperforming loans to total gross loans (%)",
+        "FR.INR.LEND": "Lending interest rate (%)",
+        "PA.NUS.FCRF": "Official exchange rate (LCU per US$, period average)",
     },
 }
 SOURCE_DIR = {28: "worldbank_findex", 13: "worldbank_enterprise_surveys", 2: "worldbank_wdi"}

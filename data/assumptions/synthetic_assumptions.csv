@@ -1,0 +1,19 @@
+parameter,value,unit,basis,source,notes
+label,SYNTHETIC - illustrative only,,,,"Every synthetic file, chart and app view carries this label"
+random_seed,20261129,,ASSUMPTION,,Fixed seed; python -m src.model.synthetic reproduces the files exactly
+n_smes,6000,SMEs,ASSUMPTION,,
+months_history,12,months,ASSUMPTION,,Typical lookback for transaction-based scoring
+currency,NGN,,DECISION,docs/decisions.md D4,Pilot country Nigeria
+txn_per_account_year,251,transactions per active account per year,SOURCED,"IMF FAS FA1: Senegal 224 (2025), Uganda 251 (2025), Nigeria 285 (2023); median used","data/processed/imf_fas_africa_long.csv. Nigeria FA1 rose from 68 (2022) to 285 (2023), so a 3-country median is used instead of Nigeria alone"
+sme_txn_multiplier,2.0,x average account,ASSUMPTION,,SMEs assumed to transact twice as often as the average active account. No public SME-level figure
+ngn_per_transaction,12948,NGN,SOURCED,IMF FAS Nigeria 2025: FA65 value of mobile money transactions / FA66 number of transactions,"Average across all accounts, not SMEs only. FA65 XDC is in full units (see known_data_issues FAS_SCALE_ATTR)"
+inflow_share_of_txn,0.5,share,ASSUMPTION,,About half of transactions are inflows
+target_default_rate,0.10,share of loans defaulting within 12 months,ASSUMPTION (anchored),World Bank WDI FB.AST.NPER.ZS: Nigeria bank NPLs 8.1% of gross loans (2025),Set above the all-loan NPL ratio because unsecured SME credit is riskier. Not an observed SME default rate
+p_female_owner,0.5,share,ASSUMPTION,,No public figure for women-owned mobile money SMEs
+p_rural,0.5,share,ASSUMPTION,,
+rural_size_factor,0.7,x turnover,ASSUMPTION,,Rural SMEs smaller. Does NOT change true default risk
+female_size_factor,0.85,x turnover,ASSUMPTION,,Women-owned SMEs smaller. Does NOT change true default risk; built in so the fairness check can detect size-driven disparity
+sector_mix,"retail 40%, agri-processing 25%, food vending 20%, services 15%",share,ASSUMPTION,,
+seasonal_amplitude,"retail 0.10, agri 0.45, food 0.15, services 0.05",share of mean,ASSUMPTION,,Agri-processing is most seasonal
+inflow_volatility,"lognormal, median CV 0.30",,ASSUMPTION,,
+true_default_drivers,"-0.7 x business quality + 1.8 x (volatility-0.3) + 4.0 x inactive-month probability + 6.0 x (spend ratio-0.95) - 15 x monthly growth + 0.4 x (account < 12 months) + N(0, 0.6) noise; intercept calibrated to target_default_rate",,ASSUMPTION,,"Outcome is generated from latent traits, NOT from model features or from gender/location. Business quality also shows up partly in turnover (0.4), spending ratio and growth. Weights are ASSUMPTIONS chosen for a plausible, not optimised, signal strength"

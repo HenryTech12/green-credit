@@ -1,0 +1,81 @@
+# Model card: green SME credit score
+
+> **SYNTHETIC – illustrative only.** This model was trained and tested on simulated data.
+> Its metrics show that the method works; they say **nothing** about how it would perform on real borrowers.
+
+## Purpose and use
+* **Recommends** approve / decline / manual review for loans that finance resource-saving equipment for small businesses, using 12 months of mobile money history.
+* **Humans decide.** A loan officer approves or overrides every application and must pick a reason code; every action is logged (prototype, Phase 4).
+* **Not for** automatic decisions, pricing individual borrowers, or any real lending without validation on real repayment data.
+
+## Data
+* `data/synthetic/synthetic_sme_profiles.csv`: 6,000 simulated Nigerian SMEs (seed 20261129); 12 months of transactions in `synthetic_sme_monthly.csv`.
+* Parameters and their sources: `data/assumptions/synthetic_assumptions.csv`. Transaction frequency and ticket size are anchored on IMF FAS; the default rate (10%) is anchored on Nigeria's bank NPL ratio (8.1%, WDI 2025). Most other parameters are assumptions.
+* The outcome is generated from **hidden** business traits. The model sees only transaction-derived features, as a lender would.
+* 70/30 stratified train/test split. Test set: 1,800 applicants, 10.3% defaulted.
+
+## Model
+Logistic regression on standardised features (L2, C = 1). Chosen for explainability: each applicant's reasons are exact feature contributions (coefficient × standardised value).
+A small gradient-boosted model was trained as a benchmark only.
+
+| Feature | Meaning | Coefficient (per SD) | Direction |
+|---|---|---|---|
+| `log_avg_inflow` | Average monthly inflow | -0.415 | lowers risk |
+| `balance_to_inflow` | Balance / monthly inflow | -0.222 | lowers risk |
+| `tenure_months` | Account age (months) | -0.136 | lowers risk |
+| `low_balance_share` | Months near-empty | +0.134 | raises risk |
+| `inflow_cv` | Income variability (CV) | +0.127 | raises risk |
+| `active_month_share` | Months with income | -0.076 | lowers risk |
+| `inflow_trend` | Monthly income trend | -0.063 | lowers risk |
+| `seasonality` | Seasonality (log peak/trough) | -0.040 | lowers risk |
+
+`log_txn_per_month` is kept in the data but excluded from the model. It is almost collinear with inflow size and took a counter-intuitive sign, which would produce nonsensical reasons.
+Seasonality has a near-zero weight, so **seasonal businesses (e.g. agri-processing) are not penalised**. This matches the simulation, where seasonality does not cause default.
+
+## Performance (held-out test set)
+| Metric | Value |
+|---|---|
+| AUC, logistic regression | **0.661** |
+| AUC, gradient-boosted benchmark | 0.633 |
+| Brier score | 0.0899 |
+| Break-even cut-off (PD) | 17.3% |
+| Confusion matrix at cut-off | TN 1459, FP 155, FN 146, TP 40 |
+| Decision mix after review routing | approve 78.6%, manual review 17.2%, decline 4.3% |
+
+Figures: `docs/figures/10_model_roc_calibration.png`, `11_model_confusion_matrix.png`. Predicted and observed default rates agree within the 95% intervals across the deciles (calibration panel).
+
+**The cut-off** is the break-even default probability: PD* = m / (m + LGD), with m = lending rate − costs = 18.45% − 8%
+(lending rate: WDI FR.INR.LEND, Nigeria 2025; costs: ASSUMPTION) and LGD = 50% (ASSUMPTION; the financed asset can be recovered).
+A model this weak (AUC 0.66) catches only a minority of defaults at this cut-off, so the human review step and the asset-as-collateral structure carry real weight.
+
+## Confidence and manual review
+* 200 bootstrap refits give each applicant a 90% range for their PD. The app recomputes it in the browser from the exported coefficients.
+* **Manual review** if the 90% range crosses the cut-off, the file is thin (under 6 months observed), or fewer than 50% of months have income.
+
+## Fairness check
+Owner gender and location are **not** model inputs. In the simulation they change turnover but **not** true default risk, so any gap the model creates is unfair by construction.
+
+| Attribute | Group | n | Actual default | Mean predicted PD | Approval rate | Approval, repaid borrowers | AUC | Manual review |
+|---|---|---|---|---|---|---|---|---|
+| gender | female | 897 | 9.6% | 10.7% | 88.3% | 90.3% | 0.71 | 16.6% |
+| gender | male | 903 | 11.1% | 10.2% | 90.0% | 90.5% | 0.62 | 17.7% |
+| location | rural | 911 | 10.1% | 11.1% | 87.4% | 88.6% | 0.67 | 19.4% |
+| location | urban | 889 | 10.6% | 9.8% | 91.0% | 92.2% | 0.65 | 14.8% |
+
+* Approval-rate ratio: female/male **0.98**, rural/urban **0.96** (four-fifths rule: ≥ 0.80, passed).
+* Equal-opportunity gap (approval of borrowers who repaid): female − male -0.3 pp, rural − urban **-3.6 pp**.
+* **Finding:** rural applicants get higher predicted PDs (+1.4 pp) despite a similar actual default rate (-0.5 pp), because the model rewards turnover and rural SMEs are smaller. The gap is small but systematic.
+* **Mitigations in the prototype:** human review of every decision, reason codes for overrides, and this check re-run on every retrain. Options before real use: turnover relative to sector and location peers, or a group-aware review of borderline cases. Both need real outcome data to validate.
+
+## Limitations
+* Synthetic data: the relationships were assumed, not learned from real borrowers.
+* 12-month lookback; no bureau, agent, or loan-history data; no macro shocks.
+* Bootstrap ranges capture sampling uncertainty only, not model misspecification.
+
+## Reproduce
+```bash
+python -m src.model.synthetic        # regenerate synthetic data (fixed seed, byte-identical)
+python -m src.model.report           # train, evaluate, export app/model/credit_model.json, figures, this card
+node src/model/check_js_parity.mjs   # browser scoring == Python for all test applicants
+```
+The parity test checks that `app/js/scoring.js` reproduces every test applicant's PD (max difference ~1e-16), 90% range, recommendation and reason texts exactly.

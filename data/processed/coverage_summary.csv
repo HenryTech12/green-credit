@@ -42,5 +42,8 @@ mobileaccount.t.d.9,"Mobile money account, rural (% age 15+)",worldbank_findex,3
 EG.ELC.ACCS.RU.ZS,"Access to electricity, rural (% of rural population)",worldbank_wdi,54,52,1990,2024,1364,2200,
 EG.ELC.ACCS.ZS,Access to electricity (% of population),worldbank_wdi,54,54,1990,2024,1561,2003,
 EG.FEC.RNEW.ZS,Renewable energy consumption (% of total final energy consumption),worldbank_wdi,54,54,1990,2022,1727,1837,
+FB.AST.NPER.ZS,Bank nonperforming loans to total gross loans (%),worldbank_wdi,35,35,2005,2025,493,3071,BEN BFA CIV CPV EGY ERI GNB LBR LBY MLI MRT NER SDN SEN SLE SSD TGO TUN ZWE
+FR.INR.LEND,Lending interest rate (%),worldbank_wdi,42,28,1960,2025,1344,2220,CAF CMR COG DJI ERI GAB GHA GNQ MAR SDN TCD TUN
 NY.GDP.MKTP.CN,GDP (current LCU),worldbank_wdi,54,52,1960,2025,3254,310,
+PA.NUS.FCRF,"Official exchange rate (LCU per US$, period average)",worldbank_wdi,54,52,1960,2025,3451,113,
 SP.POP.TOTL,"Population, total",worldbank_wdi,54,54,1960,2025,3564,0,
