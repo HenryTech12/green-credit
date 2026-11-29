@@ -1,0 +1,361 @@
+{
+ "label": "Impact parameters: data/assumptions/impact_parameters.csv",
+ "assets": [
+  {
+   "id": "solar_cold_room",
+   "name": "Solar walk-in cold room",
+   "unit_label": "cold room (3-5 t)",
+   "who": "Produce aggregators, market traders, farmer groups",
+   "capex_usd": {
+    "low": 17000.0,
+    "base": 19000.0,
+    "high": 21000.0,
+    "unit": "USD",
+    "basis": "VERIFIED range; base = midpoint",
+    "params": [
+     "coldroom_capex"
+    ],
+    "note": "Ecofrost 5 t unit, India price; no capital subsidy applied"
+   },
+   "annual_benefit_usd": {
+    "low": 5694.0,
+    "base": 10106.85,
+    "high": 12811.5,
+    "unit": "USD per year",
+    "basis": "DERIVED",
+    "params": [
+     "coldroom_fee",
+     "coldroom_capacity",
+     "coldroom_utilisation_implied"
+    ],
+    "note": "Storage-fee revenue: 150 crates x $0.26 per crate-day x 365 x utilisation. Base utilisation 71% is implied by ColdHubs throughput; low 40% and high 90% are ASSUMPTIONS. Fee in 2021 USD terms."
+   },
+   "food_loss_avoided_t": {
+    "low": 70.04,
+    "base": 190.431,
+    "high": 389.1111,
+    "unit": "tonnes per year",
+    "basis": "DERIVED",
+    "params": [
+     "coldroom_food_saved_total",
+     "loss_fv_ssa_postharvest",
+     "loss_fv_ssa_distribution",
+     "coldroom_baseline_loss"
+    ],
+    "note": "Produce handled 778 t/yr (ColdHubs, read as throughput) x loss avoided: low 9% (FAO storage-stage loss), base 24.5% (FAO storage + distribution), high 50% (company-reported)."
+   },
+   "co2_avoided_t": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "t CO2 per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [],
+    "note": "No sourced energy baseline for the cooling it replaces."
+   },
+   "diesel_avoided_l": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "litres per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [],
+    "note": "Not applicable or not sourced."
+   },
+   "people_benefiting": {
+    "low": null,
+    "base": 97.037,
+    "high": null,
+    "unit": "users per unit",
+    "basis": "DERIVED",
+    "params": [
+     "coldroom_income_uplift"
+    ],
+    "note": "ColdHubs: 5,240 users across 54 hubs; users' income +50% (company-reported)."
+   }
+  },
+  {
+   "id": "milk_chiller",
+   "name": "Biogas milk chiller",
+   "unit_label": "domestic milk chiller",
+   "who": "Dairy farmers and milk collectors",
+   "capex_usd": {
+    "low": null,
+    "base": 1600.0,
+    "high": null,
+    "unit": "USD",
+    "basis": "VERIFIED",
+    "params": [
+     "milk_biogas_chiller_capex"
+    ],
+    "note": ""
+   },
+   "annual_benefit_usd": {
+    "low": 715.4,
+    "base": 753.725,
+    "high": 792.05,
+    "unit": "USD per year",
+    "basis": "DERIVED",
+    "params": [
+     "milk_biogas_chiller_gain"
+    ],
+    "note": "Extra farmer earnings from chilling evening milk: USD 1.96/day (Kenya, low) to 2.17/day (Tanzania, high) x 365; base = midpoint."
+   },
+   "food_loss_avoided_t": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "tonnes per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [
+     "loss_milk_ssa_postharvest"
+    ],
+    "note": "Milk volume saved not reported for this technology."
+   },
+   "co2_avoided_t": {
+    "low": null,
+    "base": 1.68,
+    "high": null,
+    "unit": "t CO2e per year",
+    "basis": "VERIFIED",
+    "params": [
+     "milk_biogas_chiller_co2"
+    ],
+    "note": "By replacing solid biomass fuels (FAO 2019). Single estimate."
+   },
+   "diesel_avoided_l": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "litres per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [],
+    "note": "Replaces biomass, not diesel."
+   },
+   "people_benefiting": {
+    "low": null,
+    "base": 1.0,
+    "high": null,
+    "unit": "households",
+    "basis": "VERIFIED",
+    "params": [
+     "milk_biogas_chiller_capex"
+    ],
+    "note": "Domestic unit."
+   }
+  },
+  {
+   "id": "solar_pump_small",
+   "name": "Solar water pump (small)",
+   "unit_label": "small solar pump",
+   "who": "Smallholder irrigators, market gardens",
+   "capex_usd": {
+    "low": null,
+    "base": 1600.0,
+    "high": null,
+    "unit": "USD",
+    "basis": "VERIFIED",
+    "params": [
+     "spis_capex_system"
+    ],
+    "note": "Entry-level systems 'starting from USD 1 600' (Kenya, 2016)."
+   },
+   "annual_benefit_usd": {
+    "low": null,
+    "base": 1277.0,
+    "high": null,
+    "unit": "USD per year",
+    "basis": "VERIFIED",
+    "params": [
+     "spis_savings_kutch"
+    ],
+    "note": "One case study: Kutch, India, salt-pan farmers' savings vs diesel pumps (IRENA 2016, p.14). Single source; treat as indicative."
+   },
+   "food_loss_avoided_t": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "tonnes per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [],
+    "note": "Irrigation raises yields rather than cutting losses."
+   },
+   "co2_avoided_t": {
+    "low": 4.0664,
+    "base": 4.4528,
+    "high": 5.2,
+    "unit": "t CO2 per year",
+    "basis": "DERIVED",
+    "params": [
+     "pump_energy_kwh",
+     "ef_diesel_kwh",
+     "ef_solar_pv_kwh",
+     "spis_co2_per_pump"
+    ],
+    "note": "4,600 kWh/yr x (diesel 1,000 g - solar 116/32 g CO2e per kWh) for low/base; high = IRENA India programme average (5.2 t)."
+   },
+   "diesel_avoided_l": {
+    "low": null,
+    "base": 2000.0,
+    "high": null,
+    "unit": "litres per year",
+    "basis": "DERIVED",
+    "params": [
+     "diesel_pump_fuel_use"
+    ],
+    "note": "India programme average per pump. Smallholder pumps are often petrol."
+   },
+   "people_benefiting": {
+    "low": null,
+    "base": 1.0,
+    "high": null,
+    "unit": "farm households",
+    "basis": "ASSUMPTION",
+    "params": [],
+    "note": "One farm per pump."
+   }
+  },
+  {
+   "id": "solar_pump_4kwp",
+   "name": "Solar water pump (4 kWp, shared)",
+   "unit_label": "4 kWp solar pump",
+   "who": "Irrigation service providers, farmer groups (20-25 farmers)",
+   "capex_usd": {
+    "low": null,
+    "base": 8400.0,
+    "high": null,
+    "unit": "USD",
+    "basis": "VERIFIED",
+    "params": [
+     "spis_capex_system"
+    ],
+    "note": "4 kWp system, Bangladesh (IDCOL 2015)."
+   },
+   "annual_benefit_usd": {
+    "low": null,
+    "base": 1680.0,
+    "high": null,
+    "unit": "USD per year",
+    "basis": "DERIVED",
+    "params": [
+     "spis_capex_system",
+     "spis_payback_bgd"
+    ],
+    "note": "Implied by the 5-year payback from diesel savings and yield gains (IDCOL)."
+   },
+   "food_loss_avoided_t": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "tonnes per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [],
+    "note": "Irrigation raises yields rather than cutting losses."
+   },
+   "co2_avoided_t": {
+    "low": null,
+    "base": 20.0,
+    "high": null,
+    "unit": "t CO2 per year",
+    "basis": "DERIVED",
+    "params": [
+     "spis_bgd_programme_co2",
+     "spis_co2_per_pump"
+    ],
+    "note": "Bangladesh programme projection / 50,000 pumps."
+   },
+   "diesel_avoided_l": {
+    "low": null,
+    "base": 9000.0,
+    "high": null,
+    "unit": "litres per year",
+    "basis": "DERIVED",
+    "params": [
+     "spis_bgd_programme_diesel",
+     "diesel_pump_fuel_use"
+    ],
+    "note": "Bangladesh programme projection / 50,000 pumps."
+   },
+   "people_benefiting": {
+    "low": 20.0,
+    "base": 22.5,
+    "high": 25.0,
+    "unit": "farmers",
+    "basis": "VERIFIED",
+    "params": [
+     "spis_capex_system"
+    ],
+    "note": "IDCOL: groups of 20-25 farmers buy water from one pump (IRENA 2016, Box 5)."
+   }
+  },
+  {
+   "id": "solar_dryer",
+   "name": "Solar dryer (measured asset)",
+   "unit_label": "solar dryer",
+   "who": "Fruit, vegetable and grain processors",
+   "capex_usd": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "USD",
+    "basis": "NOT_QUANTIFIED",
+    "params": [
+     "solar_dryer_capex",
+     "solar_dryer_evidence_n_economics"
+    ],
+    "note": "Only 1 of 18 SSA studies reports any cost (Matavel et al. 2021). The applicant enters a supplier quote."
+   },
+   "annual_benefit_usd": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "USD per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [
+     "solar_dryer_loss_reduction"
+    ],
+    "note": "Not quantified: no study measures it."
+   },
+   "food_loss_avoided_t": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "tonnes per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [
+     "solar_dryer_loss_reduction",
+     "solar_dryer_evidence_n_studies"
+    ],
+    "note": "Impact not yet quantified. Each loan records before-and-after losses, building the evidence the literature lacks (Matavel et al. 2021)."
+   },
+   "co2_avoided_t": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "t CO2 per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [],
+    "note": "Passive solar dryers replace open-sun drying, not fuel."
+   },
+   "diesel_avoided_l": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "litres per year",
+    "basis": "NOT_QUANTIFIED",
+    "params": [],
+    "note": "Not applicable."
+   },
+   "people_benefiting": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "unit": "people",
+    "basis": "NOT_QUANTIFIED",
+    "params": [],
+    "note": "Not quantified."
+   },
+   "measured_asset": true
+  }
+ ]
+}

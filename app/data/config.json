@@ -1,0 +1,66 @@
+{
+ "label": "SYNTHETIC - illustrative only",
+ "country": "Nigeria",
+ "currency": "NGN",
+ "fx_ngn_per_usd": {
+  "value": 1518.38094813367,
+  "year": 2025,
+  "source": "World Bank WDI PA.NUS.FCRF"
+ },
+ "interest_rate": {
+  "value": 0.1845,
+  "source": "World Bank WDI FR.INR.LEND, Nigeria 2025"
+ },
+ "down_payment_share": {
+  "value": 0.15,
+  "source": "IDCOL equity share (IRENA 2016, p.20)"
+ },
+ "term_months": {
+  "value": 36,
+  "source": "Rent-to-own term (IRENA 2016, Box 6, p.23)"
+ },
+ "lgd": {
+  "value": 0.5,
+  "source": "ASSUMPTION"
+ },
+ "threshold_pd": 0.1728701406120761,
+ "asset_as_collateral": true,
+ "officer_reason_codes": [
+  {
+   "code": "AGREE",
+   "text": "Agree with the model recommendation"
+  },
+  {
+   "code": "INCOME_VERIFIED",
+   "text": "Income verified with agent / invoices"
+  },
+  {
+   "code": "ASSET_COVER",
+   "text": "Financed asset gives enough security"
+  },
+  {
+   "code": "SEASONAL",
+   "text": "Seasonal business: timing of cash flows considered"
+  },
+  {
+   "code": "SITE_VISIT",
+   "text": "Business visit completed"
+  },
+  {
+   "code": "AFFORDABILITY",
+   "text": "Repayment not affordable"
+  },
+  {
+   "code": "DOCS",
+   "text": "Missing or inconsistent documents"
+  },
+  {
+   "code": "FRAUD_RISK",
+   "text": "Identity or fraud concern"
+  },
+  {
+   "code": "OTHER",
+   "text": "Other (note required)"
+  }
+ ]
+}
