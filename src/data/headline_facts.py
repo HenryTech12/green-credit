@@ -10,7 +10,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "data" / "processed"
-BAD = {"series_break", "suspect_value"}
+BAD = {"series_break", "suspect_value", "possible_break"}  # same rule as charts (src/analysis/eda.py)
 
 
 def paired_latest(long, a, b):
@@ -33,7 +33,7 @@ def main():
                       "statement": f"Mobile money agent outlets, {defn}, outnumber commercial bank branches (both per 100,000 adults, same year)",
                       "value": f"{int((r > 1).sum())} of {len(j)} countries; median ratio {r.median():.0f}x",
                       "years": f"{j.year.min()}-{j.year.max()} (latest common year per country)",
-                      "source": "IMF FAS", "exclusions": "series_break/suspect_value obs excluded (NGA registered 2021 break year; NGA active 2021-2023, post-definition-change; KEN active 2025)"})
+                      "source": "IMF FAS", "exclusions": "all flagged obs excluded: series_break, suspect_value, possible_break (e.g. NGA active 2021-2023, KEN active 2025, ZWE zero run 2020-2023)"})
 
     s = latest[latest.indicator == "fas_sme_loans_combank_pct_gdp"]
     cur = s[~s.stale]

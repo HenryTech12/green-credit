@@ -63,7 +63,9 @@ def add_flags(long: pd.DataFrame) -> pd.DataFrame:
       (series_break applies to the first year after the break only:
       it marks where trends must not be drawn through).
     - possible_break: automatic, FAS count/ratio series where the value
-      changes more than BREAK_RATIO times between consecutive reported years.
+      changes more than BREAK_RATIO times between consecutive reported years,
+      or is exactly 0 after a positive value (e.g. Zimbabwe active agents
+      59,219 in 2019 -> 0 in 2020-2023). Every year of a zero run is flagged.
     """
     long = long.copy()
     long["flag"] = ""
@@ -71,11 +73,16 @@ def add_flags(long: pd.DataFrame) -> pd.DataFrame:
         m = (long.iso3 == iso) & (long.indicator == ind) & (long.year == yr)
         assert m.sum() == 1, (iso, ind, yr)
         long.loc[m, "flag"] = flag
-    fas = long[(long.source == "IMF FAS") & long.value.notna() & (long.value > 0)]
+    fas = long[(long.source == "IMF FAS") & long.value.notna() & (long.value >= 0)]
     fas = fas.sort_values(["indicator", "iso3", "year"])
-    prev = fas.groupby(["indicator", "iso3"]).value.shift()
-    ratio = fas.value / prev
-    auto = fas.index[((ratio > BREAK_RATIO) | (ratio < 1 / BREAK_RATIO)) & (long.loc[fas.index, "flag"] == "")]
+    g = fas.groupby(["indicator", "iso3"]).value
+    prev = g.shift()
+    ratio = fas.value / prev.where(prev > 0)
+    jump = ((ratio > BREAK_RATIO) | (ratio < 1 / BREAK_RATIO)) & (fas.value > 0)
+    # zero after an earlier positive value: flag every year of the zero run
+    ever_pos = g.transform(lambda s: (s > 0).cummax().shift(fill_value=False))
+    zero_after_pos = (fas.value == 0) & ever_pos
+    auto = fas.index[(jump | zero_after_pos) & (long.loc[fas.index, "flag"] == "")]
     long.loc[auto, "flag"] = "possible_break"
     return long
 
