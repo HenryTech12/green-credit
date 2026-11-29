@@ -27,6 +27,7 @@ Scope: the 54 African countries in `src/data/africa.py` (ISO3). All downloads we
 | `food_loss_regional_proxy.csv` | Each country with the **regional** SDG food loss % of its UN M49 sub-region, `proxy=True`. Not country data. |
 | `headline_facts.csv` | The headline numbers used in the pitch, each with one definition, years and exclusions |
 | `irena_africa_energy.csv` | IRENA electricity generation shares and off-grid capacity, 54 countries |
+| `pilot_results.csv`, `pilot_loans_base.csv` | 1,000-SME Nigeria pilot: scenario summary and loan-level base case (`src/analysis/pilot.py`; assumptions in `assumptions/pilot_assumptions.csv`) |
 | `coverage_summary.csv` | Coverage per indicator: countries, years and the list of missing countries |
 
 Every known data problem and how we handle it is listed in **`assumptions/known_data_issues.csv`**.

@@ -1,0 +1,22 @@
+parameter,pessimistic,base,optimistic,unit,basis,source_or_note
+pilot_smes,1000,1000,1000,applicants,DESIGN,"Brief: pilot of 1,000 SMEs in one focus country (Nigeria, decision D4). Drawn from the model's held-out SYNTHETIC test set (seed 20261129)"
+asset_mix_cold_room,0.05,0.05,0.05,share of applicants,ASSUMPTION,"Only for larger-turnover retail / food traders (top inflow quartile)"
+asset_mix_pump_4kwp,0.10,0.10,0.10,share,ASSUMPTION,"Shared irrigation-service pumps"
+asset_mix_milk_chiller,0.25,0.25,0.25,share,ASSUMPTION,
+asset_mix_pump_small,0.30,0.30,0.30,share,ASSUMPTION,
+asset_mix_solar_dryer,0.30,0.30,0.30,share,ASSUMPTION,"Measured asset (decision D1): financed, impact not projected"
+solar_dryer_price_usd,1500,1500,1500,USD,ASSUMPTION,"No published price (Matavel et al. 2021: 1 of 18 studies reports costs). Same default quote as the app"
+approval_rule,PD < cut-off,PD < cut-off,PD < cut-off,,ASSUMPTION,"Officers decide every loan; the pilot assumes they follow the model point estimate, including manual-review cases"
+lending_rate,0.22,0.22,0.22,per year,DECISION D6,"Risk-based rate; Nigeria bank average 18.45% (WDI FR.INR.LEND 2025)"
+cost_of_funds,0.1127,0.1127,0.1127,per year,SOURCED,"WDI FR.INR.DPST, Nigeria 2025"
+cost_of_funds_green_line,,0.0564,,per year,ASSUMPTION (upside scenario),"Illustrative concessional line at half the market cost of funds. No public source"
+opex_rate,0.04,0.03,0.025,per year on outstanding balance,ASSUMPTION,
+lgd,0.40,0.30,0.20,share of balance at default,ASSUMPTION (D6),"Asset-backed: equipment recovered and resold"
+pd_multiplier,1.5,1.0,0.75,x model 12-month PD,ASSUMPTION,"Stress on model calibration; model PDs are calibrated on SYNTHETIC data only"
+pd_horizon,constant annual hazard,constant annual hazard,constant annual hazard,,ASSUMPTION,"Model PD is a 12-month default probability; for 36/60-month loans the same annual probability is applied each year to the surviving balance"
+platform_fee,0.02,0.02,0.02,share of principal at origination,ASSUMPTION,"Paid by the partner lender to the platform (decision D5)"
+down_payment,0.15,0.15,0.15,share of price,SOURCED,"IDCOL equity share (IRENA 2016, p.20)"
+term_months_standard,36,36,36,months,SOURCED,"Rent-to-own term (IRENA 2016, Box 6)"
+term_months_long,60,60,60,months,DECISION D6,"Cold rooms and 4 kWp pumps; 5-year payback (IRENA 2016, p.13)"
+impact_case,low,base,high,,LINKED,"Pessimistic finance is paired with low impact, optimistic with high (data/assumptions/impact_parameters.csv via app/data/assets.json)"
+impact_counting,installed approved assets,installed approved assets,installed approved assets,,ASSUMPTION,"All approved assets are counted as installed and in use for one year; equipment recovered after a default is assumed to be redeployed"
