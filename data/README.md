@@ -26,6 +26,7 @@ Scope: the 54 African countries in `src/data/africa.py` (ISO3). All downloads we
 | `imf_fas_missing_obs.csv` | Every FAS observation with no value: `status_only` (218) and `empty_obs` (15,464 placeholders with no value and no status) |
 | `food_loss_regional_proxy.csv` | Each country with the **regional** SDG food loss % of its UN M49 sub-region, `proxy=True`. Not country data. |
 | `headline_facts.csv` | The headline numbers used in the pitch, each with one definition, years and exclusions |
+| `irena_africa_energy.csv` | IRENA electricity generation shares and off-grid capacity, 54 countries |
 | `coverage_summary.csv` | Coverage per indicator: countries, years and the list of missing countries |
 
 Every known data problem and how we handle it is listed in **`assumptions/known_data_issues.csv`**.
@@ -88,6 +89,16 @@ Every known data problem and how we handle it is listed in **`assumptions/known_
   * **How we handle the missing country values:** `processed/food_loss_regional_proxy.csv` gives each country the published value of its UN M49 sub-region (membership from the official SDG GeoArea tree, `raw/un_sdg/catalog_geoarea_tree.json`) with `proxy=True`. Charts and the app must label it "regional value". It is never an estimate for the country.
   * Food waste (12.3.1b) has country values for all 54 countries (2018/2019–2022). This is household, retail and food-service waste, **not** post-harvest loss.
 * Country mapping: M49 numeric codes are mapped to ISO3 with `pycountry`, and all 54 names were checked against the SDG area names.
+
+## 5b. IRENA Renewable Energy Statistics 2026
+
+* **Files:** `raw/irena/IRENA_Statistics_Extract_2026.xlsx`, downloaded from https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_Statistics_Extract_2026.xlsx. `raw/irena/IRENA_DAT_RE_Statistics_2026.pdf` is the companion report, supplied by the team and copied unchanged (logged as a user upload). Landing page: https://www.irena.org/Publications/2026/Jul/Renewable-energy-statistics-2026
+* **Licence:** © IRENA 2026. May be freely used, shared, copied, reproduced, printed and stored with attribution to IRENA and the notation "© IRENA 2026" (PDF p. ii). Third-party material may carry its own terms.
+* **Citation:** IRENA (2026), *Renewable energy statistics 2026*, International Renewable Energy Agency, Abu Dhabi. ISBN 978-92-9260-758-6.
+* **Processed:** `processed/irena_africa_energy.csv` (`src/data/process_irena.py`): electricity generation (total, renewable, oil-fired), renewable and oil shares of generation, off-grid solar PV capacity and off-grid renewable capacity.
+* **Definitions:** generation totals exclude pumped-hydro storage, which re-uses energy rather than producing it. "Oil" is IRENA technology `Oil` (diesel and fuel-oil fired). Where a country reports generation but no renewable or oil rows, that share is 0. Whitespace was stripped from labels only (the source has both `Fossil fuels` and `Fossil fuels `).
+* **Coverage:** all 54 countries, 2000–2025. **Generation runs to 2024 only.** 2025 has capacity only. Off-grid solar PV is reported for 53 countries in 2025.
+* **Not covered:** pumping energy, diesel density and solar dryer figures. These are capacity and generation statistics, so those `NEEDS_SOURCE` items stay open.
 
 ## 6. Impact parameters (`assumptions/impact_parameters.csv`)
 
