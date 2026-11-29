@@ -112,11 +112,14 @@ Official reports were downloaded unchanged to `raw/impact_sources/`. Each figure
 | UNEP & FAO (2022) *Sustainable Food Cold Chains* | CC BY-NC-SA 3.0 IGO | https://openknowledge.fao.org/3/cc0923en/cc0923en.pdf |
 | FAO/GACSA (2017) *Practice brief: Solar-powered irrigation systems* | © FAO | https://www.fao.org/fileadmin/user_upload/gacsa/docs/GACSA_Practice_brief_SolarIrrigation_v5.pdf |
 | IPCC (2006) *Guidelines for National GHG Inventories*, Vol. 2, Ch. 1 and Ch. 2 | © IPCC/IGES, free public download | https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html |
+| Matavel et al. (2021) *Passive solar dryers … in sub-Saharan Africa*, Discover Sustainability 2:40. Supplied by the team. | CC BY 4.0 | https://doi.org/10.1007/s43621-021-00049-4 |
+| Venkatesh et al. (2025) *PCM/copper fin solar dryer*, Scientific Reports 15:31746. Supplied by the team. | CC BY-NC-ND 4.0 (cite only; no adapted figures) | https://doi.org/10.1038/s41598-025-01555-5 |
 
 Caveats:
 * ColdHubs figures (UNEP/FAO 2022, Box 29) are **company-reported** (personal communication) and cited in the report. They are not independently evaluated.
 * Emission factors (FAO/GACSA Table 1) are global life-cycle values, not African grid factors.
 * **Diesel CO₂:** per **kg** is derived from IPCC Table 1.2 (energy content) × Table 1.4 (CO₂ factor): 3.19 kg CO₂/kg (range 3.01–3.24). Converting to per **litre** still needs an official diesel density.
+* **Solar dryers, evidence gap (sourced):** the 2021 systematic review finds only 18 peer-reviewed SSA studies of household passive dryers. They report thermal and moisture parameters, not loss reduction, and only 1 reports any cost. Loss reduction and cost are therefore left unquantified on purpose, and the review is cited to explain why.
 * **NEEDS_SOURCE:** solar dryer loss reduction, solar dryer cost, diesel pump fuel use, diesel CO₂ per litre (density), pumping energy (kWh/year).
 * **Cold-room plan:** in impact scenarios, the company-reported ColdHubs figures are used only as the **high** case. The low case uses FAO 2011 official loss shares.
 
