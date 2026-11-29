@@ -779,13 +779,13 @@ NGA,2023,37867662.0,,0.0,fas_mm_accounts_active_num,IMF FAS,Active mobile money 
 ZWE,2023,31142012.0,,0.0,fas_mm_accounts_registered_num,IMF FAS,Registered mobile money accounts (number),,False
 ETH,2023,14.2622087274824,,0.0,fas_branches_combank_per100k,IMF FAS,"Commercial bank branches excl. HQ per 100,000 adults",,False
 ZWE,2023,3247.932210418201,,0.0,fas_mm_accounts_registered_per1k,IMF FAS,"Registered mobile money accounts per 1,000 adults",,False
-NGA,2023,17824508.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),,False
+NGA,2023,17824508.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),suspect_value,False
 NGA,2023,284.0162013383532,,0.0,fas_mm_accounts_active_per1k,IMF FAS,"Active mobile money accounts per 1,000 adults",,False
 TUN,2023,884.0,,0.0,fas_mm_agents_registered_num,IMF FAS,Registered mobile money agent outlets (number),,False
 ZWE,2023,0.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),,False
 ZWE,2023,0.0,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",,False
 ETH,2023,10.07030606348788,,0.0,fas_atms_per100k,IMF FAS,"ATMs per 100,000 adults",,False
-NGA,2023,13368.79222404881,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",,False
+NGA,2023,13368.79222404881,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",suspect_value,False
 ETH,2023,11097.0,,0.0,fas_branches_combank_num,IMF FAS,Commercial bank branches excl. HQ (number),,False
 TUN,2023,9.588614799853394,,0.0,fas_mm_agents_registered_per100k,IMF FAS,"Registered mobile money agent outlets per 100,000 adults",,False
 MAR,2024,100.0,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",,False
@@ -1131,7 +1131,7 @@ LSO,2024,9.5698056765801,,,fin22e,worldbank_findex,Borrowed to start or operate 
 MAR,2024,2.75433989692253,,,fin22e,worldbank_findex,Borrowed to start or operate a business (% age 15+),,False
 GMB,2024,1412844.0,,0.0,fas_mm_accounts_registered_num,IMF FAS,Registered mobile money accounts (number),,False
 SYC,2024,100.0,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",,False
-TCD,2024,100.0,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",,False
+TCD,2024,100.0,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",suspect_value,False
 NGA,2024,16.4372846799599,,,fin22e,worldbank_findex,Borrowed to start or operate a business (% age 15+),,False
 GMB,2024,5.639275553194741,,0.0,fas_branches_combank_per100k,IMF FAS,"Commercial bank branches excl. HQ per 100,000 adults",,False
 BDI,2024,187020000000.0,,6.0,fas_sme_loans_combank_xdc,IMF FAS,"Outstanding SME loans, commercial banks (domestic currency, full units; see FAS_SCALE_ATTR)",,False

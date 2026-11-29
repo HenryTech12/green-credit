@@ -5095,9 +5095,9 @@ NGA,2006,,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent o
 NGA,2007,,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
 NGA,2008,,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
 NGA,2009,,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
-NGA,2021,2829.926106919653,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
-NGA,2022,6250.885484100874,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
-NGA,2023,13368.79222404881,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
+NGA,2021,2829.926106919653,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",suspect_value
+NGA,2022,6250.885484100874,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",suspect_value
+NGA,2023,13368.79222404881,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",suspect_value
 RWA,2004,,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
 RWA,2005,,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
 RWA,2006,,,0.0,fas_mm_agents_active_per100k,IMF FAS,"Active mobile money agent outlets per 100,000 adults",
@@ -5775,9 +5775,9 @@ NGA,2006,,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlet
 NGA,2007,,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
 NGA,2008,,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
 NGA,2009,,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
-NGA,2021,3562437.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
-NGA,2022,8097001.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
-NGA,2023,17824508.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
+NGA,2021,3562437.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),suspect_value
+NGA,2022,8097001.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),suspect_value
+NGA,2023,17824508.0,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),suspect_value
 RWA,2004,,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
 RWA,2005,,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
 RWA,2006,,,0.0,fas_mm_agents_active_num,IMF FAS,Active mobile money agent outlets (number),
@@ -25243,7 +25243,7 @@ SYC,1962,,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of 
 SYC,1961,,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",
 SYC,1960,,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",
 TCD,2025,,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",
-TCD,2024,100.0,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",
+TCD,2024,100.0,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",suspect_value
 TCD,2023,0.4,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",
 TCD,2022,1.3,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",
 TCD,2021,1.3,,,EG.ELC.ACCS.RU.ZS,worldbank_wdi,"Access to electricity, rural (% of rural population)",

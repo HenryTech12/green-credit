@@ -45,6 +45,14 @@ KNOWN_FLAGS = [
     ("NGA", "fas_mm_agents_registered_per100k", 2021, "series_break"),
     ("KEN", "fas_mm_agents_active_num", 2025, "suspect_value"),
     ("KEN", "fas_mm_agents_active_per100k", 2025, "suspect_value"),
+    # NGA active agents are only reported from 2021, i.e. entirely under the new
+    # definition behind the registered-agent break (17.8 M agents in 2023):
+    # not comparable with other countries.
+    *[("NGA", ind, y, "suspect_value") for y in (2021, 2022, 2023)
+      for ind in ("fas_mm_agents_active_num", "fas_mm_agents_active_per100k")],
+    # WDI: Chad rural electricity access 0.4% (2023) -> 100% (2024) while total
+    # access is 13.4% (2024): source error.
+    ("TCD", "EG.ELC.ACCS.RU.ZS", 2024, "suspect_value"),
 ]
 
 

@@ -48,6 +48,7 @@ Every known data problem and how we handle it is listed in **`assumptions/known_
   * **STATUS-only observations:** 218 of the selected observations have a `STATUS` but no `OBS_VALUE` (e.g. `N/D`, `NA`, or notes such as `/temp removed 233682` and `849.24025 - Removed - Temp`). These are **missing**, and the numbers inside STATUS notes are never used. A further **15,464** observations are empty placeholders (a year with no value and no status). All are listed in `processed/imf_fas_missing_obs.csv`.
   * **Nigeria, registered agents (FA57 NUM):** 129,154 (2020) → 10,297,655 (2021) → 22,883,322 (2022). This is almost certainly a definition change. Flagged `series_break` in 2021, and excluded from headline facts and trend lines across 2020–2021.
   * **Kenya, agents 2025:** active (FA5) = registered (FA57) = 473,536. Up to 2024 they differ (e.g. 381,116 vs 395,366). The 2025 active figure is probably a copy of the registered one. Flagged `suspect_value`, so active-vs-registered comparisons use Kenya 2024.
+  * **Nigeria, active agents (FA5):** reported only from 2021, entirely under the new definition (3.56M in 2021 → 17.8M in 2023, i.e. 13,368 per 100,000 adults). Flagged `suspect_value` for 2021–2023 and excluded from cross-country agent comparisons.
   * **Kenya, SME loans % of GDP:** the latest value is 2011 (0.06%), so it is stale. Several other countries' latest SME values are also old (CAF 2017, AGO 2018, SDN 2013).
   * SME lending series (OUTL, LOANACC, FA21 with `SMES`) cover only **27–30 countries**. Values before 2020 are marked `stale` in `latest_values.csv`. For SME loans % of GDP that is KEN 2011, SDN 2013, CAF 2017 and AGO 2018. Current-state charts use only 2020+ values (23 countries) and list the excluded ones.
   * **Automatic break check:** 208 observations change more than 5× from the previous reported year and are flagged `possible_break`. Most are early mobile-money rollout years. Some look like reporting problems, e.g. Congo's active agents (23,336 in 2019 → 52 in 2022) and active accounts (826,778 in 2021 → 15,471 in 2022), and Seychelles' active accounts in 2024. Review a flagged country-year before using it.
@@ -74,7 +75,7 @@ Every known data problem and how we handle it is listed in **`assumptions/known_
 
 * Codes checked via `/v2/indicator/{code}`: `EG.ELC.ACCS.ZS` Access to electricity (% of population); `EG.ELC.ACCS.RU.ZS` rural; `EG.FEC.RNEW.ZS` Renewable energy consumption (% of total final energy consumption); `NY.GDP.MKTP.CN` GDP (current LCU); `SP.POP.TOTL` Population.
 * **Licence:** CC BY 4.0 (World Bank Terms of Use for Datasets). **Citation:** World Bank, *World Development Indicators*, retrieved 2026-11-29.
-* **Coverage:** all 54 countries. Electricity access to 2024. Renewable share **only to 2022**. GDP (LCU) stops early for Eritrea (2011) and South Sudan (2015). Rural electricity access stops in 2012 for Mauritania and Libya.
+* **Coverage:** all 54 countries. Electricity access to 2024. Renewable share **only to 2022**. GDP (LCU) stops early for Eritrea (2011) and South Sudan (2015). Rural electricity access stops in 2012 for Mauritania and Libya. **Chad's rural electricity access jumps from 0.4% (2023) to 100% (2024)** while total access is 13.4%. This is a source error, flagged `suspect_value`.
 
 ## 5. UN SDG Global Database, indicator 12.3.1 (custodian FAO; UNEP for food waste)
 
@@ -183,10 +184,10 @@ Generated from `processed/coverage_summary.csv`.
 
 | Fact | Value | Years |
 |---|---|---|
-| Mobile money agent outlets, active (FA5), outnumber commercial bank branches (both per 100,000 adults, same year) | 36 of 39 countries; median ratio 230x | 2013-2025 (latest common year per country) |
+| Mobile money agent outlets, active (FA5), outnumber commercial bank branches (both per 100,000 adults, same year) | 35 of 38 countries; median ratio 226x | 2013-2025 (latest common year per country) |
 | Mobile money agent outlets, registered (FA57), outnumber commercial bank branches (both per 100,000 adults, same year) | 39 of 42 countries; median ratio 290x | 2013-2025 (latest common year per country) |
 | Countries whose latest outstanding SME loans from commercial banks are below 3% of GDP | 13 of 27 reporting countries | latest per country, 2011-2025 |
 | Same, only countries whose latest value is 2020 or later | 10 of 23 countries; median 3.49% of GDP | 2020-2025 |
 | Food loss after harvest up to (not incl.) retail, all products: Sub-Saharan Africa vs World | SSA 23.0% vs World 13.3% | 2023 |
 
-Agent figures use one agent definition each, compare branches in the same country and year, and exclude flagged observations.
+Agent figures use one agent definition each, compare branches in the same country and year, and exclude flagged observations (including Nigeria's active agents, 2021–2023).

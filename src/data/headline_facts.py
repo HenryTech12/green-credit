@@ -33,7 +33,7 @@ def main():
                       "statement": f"Mobile money agent outlets, {defn}, outnumber commercial bank branches (both per 100,000 adults, same year)",
                       "value": f"{int((r > 1).sum())} of {len(j)} countries; median ratio {r.median():.0f}x",
                       "years": f"{j.year.min()}-{j.year.max()} (latest common year per country)",
-                      "source": "IMF FAS", "exclusions": "series_break/suspect_value obs excluded (NGA 2021+ registered break year, KEN 2025 active)"})
+                      "source": "IMF FAS", "exclusions": "series_break/suspect_value obs excluded (NGA registered 2021 break year; NGA active 2021-2023, post-definition-change; KEN active 2025)"})
 
     s = latest[latest.indicator == "fas_sme_loans_combank_pct_gdp"]
     cur = s[~s.stale]
